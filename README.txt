@@ -792,3 +792,18 @@ WORKS > RHYTHM GAME WORKS (now 02 PROJECTS), newest first:
   8ave.-オクターブ- 第2回楽曲公募 / 過去作「Primordial World B」採用
   Previously released track selected in the 2nd 8ave. -Octave- Music Contest.
   Link: announcement post on X https://twitter.com/8ave_official/status/2121543672995234049
+
+
+PIXILNOISE PERSONAL SITE v82 HOME LIGHT FIELD
+=============================================
+- Base: v81 WORKS update.
+- HOME: the WebGL 3D scene (v75–v79) is removed.
+- New background (assets/js/motion.js, same file name): soft orbs of light drift
+  upward and bob gently, with tiny twinkling specks and a slowly moving nebula glow.
+  - Lights and specks glide away from the mouse cursor and spring back (touch: finger).
+  - Near lights move a little more than far ones when scrolling (light parallax).
+  - DARK: additive glow in the site's blue / violet / cyan tones. LIGHT: soft blue-gray.
+- Lightweight: one 2D canvas, no WebGL; pre-rendered glow sprites; ~30fps in the hero,
+  ~20fps below it; capped render scale; stops in hidden tabs; prefers-reduced-motion
+  shows a still frame. Nebula is CSS (transform animation on the compositor).
+- Page layout, text, release cards and all other pages are unchanged.

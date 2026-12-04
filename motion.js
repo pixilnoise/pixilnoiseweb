@@ -1,241 +1,179 @@
-/* v79 — real-time WebGL score, lightweight build.
-   Same scene as v75, but:
-   - per-frame constants (rotations / orbit positions) are computed once on the CPU
-   - the octagon gates use a fold instead of atan/cos
-   - the core + 6 shards are skipped by a bounding sphere when the ray is far away
-   - normals use 4 samples instead of 6
-   - a pixel budget (with automatic step-down on slow devices) caps the render size
-   - lower frame rate / resolution once the hero has scrolled away
-   - WebGL starts after the page has loaded, so text and images appear first
-   No network, audio, video or dependencies. */
+/* v82 — HOME light field (replaces the v75 WebGL 3D scene).
+   Soft orbs of light drift and bob ("fuyofuyo") behind the page, with tiny
+   twinkling specks. Both glide out of the way of the mouse cursor and spring
+   back. Lightweight by design:
+   - one 2D <canvas>, no WebGL; every glow is a pre-rendered sprite drawn with drawImage
+   - ~30fps in the hero, ~20fps once the hero has scrolled away
+   - render scale capped (soft light does not need full Retina resolution)
+   - stops in hidden tabs; reduced-motion users get one still frame */
 (() => {
   'use strict';
   const hero = document.querySelector('.hero');
   if (!hero) return;
   document.body.classList.add('mv-home');
   const stage = document.createElement('div');
-  stage.className = 'mv-stage'; stage.setAttribute('aria-hidden', 'true');
-  stage.innerHTML = '<div class="mv-art a"></div><canvas class="mv-canvas"></canvas>';
+  stage.className = 'mv-stage mv-lights'; stage.setAttribute('aria-hidden', 'true');
+  stage.innerHTML = '<canvas class="mv-canvas"></canvas>';
   document.body.prepend(stage);
   const canvas = stage.querySelector('canvas');
-
-  const vertex = `attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}`;
-  const fragment = `
-precision highp float;
-uniform vec2 resolution;
-uniform vec2 pointer;
-uniform float time;
-uniform float progress;
-uniform float lightMode;
-uniform float travel;
-uniform float gateTwist;
-uniform float coreSize;
-uniform float orbitBound;
-uniform mat2 slabRot;
-uniform mat2 coreRotA;
-uniform mat2 coreRotB;
-uniform mat3 camRot;
-uniform vec3 shardOffset[6];
-uniform mat2 shardRot[6];
-uniform float shardSize[6];
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-float box(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
-float octa(vec3 p,float s){p=abs(p);return (p.x+p.y+p.z-s)*.57735027;}
-vec2 scene(vec3 p){
- vec3 q=p;
- q.xy=rot(q.z*.10+gateTwist)*q.xy;
- q.z=mod(q.z+travel,4.)-2.;
- // Octagonal portal: distance to the nearest of the 8 edge normals (same as the atan/cos form).
- vec2 f=abs(q.xy);
- float side=max(max(f.x,f.y),(f.x+f.y)*.70710678);
- float gate=max(abs(side-(3.5+progress*.2))-.14,abs(q.z)-.24);
- float rail=max(abs(side-3.31)-.025,abs(q.z+.245)-.013);
- vec2 result=vec2(gate,1.);
- if(rail<result.x)result=vec2(rail,2.);
- vec3 b=p;
- b.z=mod(b.z+travel,6.)-3.;
- b.xy=slabRot*b.xy;
- float slabs=box(vec3(abs(b.x)-4.35,b.y,b.z),vec3(.26,2.4,.7));
- if(slabs<result.x)result=vec2(slabs,1.);
- // Core + orbiting fragments: only evaluated when the bounding sphere could be closer.
- vec3 c=p-vec3(.35,0.,6.8);
- if(length(c)-orbitBound<result.x){
-  c.xz=coreRotA*c.xz;
-  c.yz=coreRotB*c.yz;
-  float core=octa(c,coreSize);
-  if(core<result.x)result=vec2(core,3.);
-  for(int i=0;i<6;i++){
-   vec3 k=c-shardOffset[i];
-   k.xy=shardRot[i]*k.xy;
-   float shard=octa(k,shardSize[i]);
-   if(shard<result.x)result=vec2(shard,3.);
-  }
- }
- return result;
-}
-vec3 normal(vec3 p){
- const vec2 k=vec2(1.,-1.);const float e=.003;
- return normalize(k.xyy*scene(p+k.xyy*e).x+k.yyx*scene(p+k.yyx*e).x+k.yxy*scene(p+k.yxy*e).x+k.xxx*scene(p+k.xxx*e).x);
-}
-void main(){
- vec2 uv=(gl_FragCoord.xy*2.-resolution)/resolution.y;
- uv.x-=resolution.x/resolution.y*.30;
- vec3 ro=vec3(pointer.x*.42,sin(time*.13)*.15+pointer.y*.30,-3.+progress*.6);
- vec3 rd=camRot*normalize(vec3(uv,1.75));
- vec3 bg=mix(vec3(.012,.019,.034),vec3(.80,.85,.91),lightMode);
- vec3 col=bg;float d=0.;vec2 hit=vec2(0.);bool found=false;
- for(int i=0;i<72;i++){
-  hit=scene(ro+rd*d);
-  if(hit.x<.0035){found=true;break;}
-  d+=max(hit.x*.8,.002);
-  if(d>42.)break;
- }
- if(found){
-  vec3 p=ro+rd*d,n=normal(p);
-  vec3 key=normalize(vec3(-3.,5.,-4.));
-  float diffuse=max(dot(n,key),0.);
-  float spec=pow(max(dot(reflect(-key,n),-rd),0.),36.);
-  float rim=pow(1.-max(dot(n,-rd),0.),3.);
-  vec3 metal=mix(vec3(.14,.19,.26),vec3(.41,.48,.57),lightMode);
-  if(hit.y>2.5)metal=mix(vec3(.36,.45,.57),vec3(.55,.63,.73),lightMode);
-  col=metal*(.24+diffuse*.9)+spec*.55+vec3(.15,.23,.34)*rim;
-  if(hit.y>1.5&&hit.y<2.5)col=mix(vec3(.45,.72,.84),vec3(.10,.32,.45),lightMode)*(.8+.2*sin(time*.7-p.z*.35));
-  col=mix(col,bg,1.-exp(-d*.043));
- }
- float vignette=1.-min(length(uv)*.10,.32);
- col=mix(bg,col,vignette);
- gl_FragColor=vec4(col,1.);
-}`;
-
-  const UNIFORMS = ['resolution', 'pointer', 'time', 'progress', 'lightMode', 'travel', 'gateTwist',
-    'coreSize', 'orbitBound', 'slabRot', 'coreRotA', 'coreRotB', 'camRot', 'shardOffset', 'shardRot', 'shardSize'];
-  const SHARD_SIZE = new Float32Array(6).map((_, i) => .36 + Math.sin(i * 4) * .09);
-  const shardOffset = new Float32Array(18), shardRot = new Float32Array(24);
-  const m2 = (out, o, a) => { const c = Math.cos(a), s = Math.sin(a); out[o] = c; out[o + 1] = -s; out[o + 2] = s; out[o + 3] = c; return out; };
-  const slabRot = new Float32Array(4), coreRotA = new Float32Array(4), coreRotB = new Float32Array(4), camRot = new Float32Array(9);
-
-  // Pixel budgets (rendered pixels, not CSS pixels). The canvas is stretched with CSS.
-  const small = () => innerWidth < 700;
-  const TIERS = [620000, 440000, 310000, 210000];
-  let tier = small() ? 2 : 0;
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let gl = null, program, uniforms, raf = 0, last = 0, t = 0, x = 0, y = 0, tx = 0, ty = 0,
-    scroll = 0, targetScroll = 0, lost = false, deep = false, slowFrames = [];
+  const light = () => document.documentElement.dataset.theme === 'light';
+  let w = innerWidth, h = innerHeight, scale = 1;
 
-  function setup() {
-    function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); throw Error('MV shader unavailable'); } return s; }
-    const vs = compile(gl.VERTEX_SHADER, vertex), fs = compile(gl.FRAGMENT_SHADER, fragment);
-    program = gl.createProgram(); gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program); gl.deleteShader(vs); gl.deleteShader(fs);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error('MV program unavailable');
-    gl.useProgram(program); const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-    const attr = gl.getAttribLocation(program, 'position'); gl.enableVertexAttribArray(attr); gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0);
-    uniforms = {}; UNIFORMS.forEach(k => uniforms[k] = gl.getUniformLocation(program, k));
-    gl.uniform1fv(uniforms.shardSize, SHARD_SIZE);
-    stage.classList.remove('mv-fallback');
+  /* ---------- sprites ---------- */
+  const PALETTE = {
+    dark: [[168, 207, 255], [214, 232, 255], [126, 176, 236], [190, 170, 255], [140, 228, 255]],
+    light: [[255, 255, 255], [78, 122, 182], [112, 154, 210], [118, 108, 196], [60, 146, 188]]
+  };
+  let sprites = [], coreSprite = null;
+  function glowSprite([r, g, b], soft) {
+    const s = 128, c = document.createElement('canvas'); c.width = c.height = s;
+    const x = c.getContext('2d'), grd = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    grd.addColorStop(0, `rgba(${r},${g},${b},1)`);
+    grd.addColorStop(soft ? .18 : .28, `rgba(${r},${g},${b},${soft ? .55 : .7})`);
+    grd.addColorStop(.55, `rgba(${r},${g},${b},.16)`);
+    grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = grd; x.fillRect(0, 0, s, s); return c;
+  }
+  function buildSprites() {
+    const pal = PALETTE[light() ? 'light' : 'dark'];
+    sprites = pal.map((col, i) => glowSprite(col, i % 2 === 0));
+    coreSprite = glowSprite(light() ? [40, 70, 110] : [255, 255, 255], false);
   }
 
-  function resize() {
-    if (!gl) return;
-    const w = innerWidth, h = innerHeight;
-    // Below the hero the scene sits behind translucent sections: half the pixels are plenty.
-    const budget = TIERS[tier] * (deep ? .5 : 1);
-    const scale = Math.min(devicePixelRatio || 1, small() ? .7 : .85, Math.sqrt(budget / (w * h)));
-    const cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
-    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    gl.viewport(0, 0, canvas.width, canvas.height); draw();
+  /* ---------- particles ---------- */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let orbs = [], specks = [];
+  function populate() {
+    const area = w * h, small = w < 700;
+    const orbCount = Math.round(Math.min(small ? 16 : 30, Math.max(12, area / 52000)));
+    const speckCount = Math.round(Math.min(small ? 45 : 85, Math.max(35, area / 17000)));
+    orbs = Array.from({ length: orbCount }, () => {
+      const z = rnd(.35, 1); // depth: near orbs are bigger, brighter, faster, avoid more
+      return {
+        x: rnd(0, w), y: rnd(0, h), z,
+        r: rnd(18, 40) + z * rnd(22, 72),
+        vx: rnd(-6, 6) * z, vy: rnd(-9, -2) * z,                   // slow upward drift
+        bob: rnd(6, 20) * z, bf: rnd(.12, .34), bp: rnd(0, 6.28),    // fuyofuyo bobbing
+        pf: rnd(.18, .45), pp: rnd(0, 6.28),                         // breathing
+        a: rnd(.16, .32) + z * .2, s: Math.floor(rnd(0, 5)), core: Math.random() < .5,
+        dx: 0, dy: 0, ux: 0, uy: 0
+      };
+    });
+    specks = Array.from({ length: speckCount }, () => ({
+      x: rnd(0, w), y: rnd(0, h), size: rnd(.5, 1.7), a: rnd(.25, .8),
+      vx: rnd(-4, 4), vy: rnd(-4, 4), tf: rnd(.4, 1.6), tp: rnd(0, 6.28),
+      dx: 0, dy: 0, ux: 0, uy: 0
+    }));
   }
 
-  function draw() {
-    if (lost || !gl) return;
-    const still = reduce.matches;
-    const T = still ? 4 : t, P = still ? 0 : scroll, px = still ? 0 : x, py = still ? 0 : y;
-    // Per-frame constants that used to be recomputed for every pixel and every ray step.
-    m2(slabRot, 0, P * .7);
-    m2(coreRotA, 0, T * .24 + px * .45 + P);
-    m2(coreRotB, 0, T * .17 + py * .4);
-    const orbit = 1.65 + P * .8;
-    for (let i = 0; i < 6; i++) {
-      const a = i * 1.04719755 + T * .20;
-      shardOffset[i * 3] = Math.cos(a) * orbit;
-      shardOffset[i * 3 + 1] = Math.sin(a) * orbit;
-      shardOffset[i * 3 + 2] = Math.sin(a * 2 + T * .2) * .42 * orbit;
-      m2(shardRot, i * 4, -a - T * .15);
+  function size() {
+    w = innerWidth; h = innerHeight;
+    scale = Math.min(devicePixelRatio || 1, w < 700 ? 1 : 1.25);
+    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
+  /* ---------- simulation ---------- */
+  let px = -9999, py = -9999, t = 0, scrollY0 = scrollY;
+  const wrap = (v, lo, hi) => { const span = hi - lo; return ((v - lo) % span + span) % span + lo; };
+  // Spring-damped push away from the cursor, so things glide aside and settle back.
+  function avoid(p, x, y, radius, strength, dt) {
+    const ddx = x - px, ddy = y - py, d = Math.hypot(ddx, ddy);
+    let ax = -18 * p.dx - 7.5 * p.ux, ay = -18 * p.dy - 7.5 * p.uy;
+    if (d < radius && d > .01) {
+      const f = (1 - d / radius); const k = strength * f * f;
+      ax += ddx / d * k; ay += ddy / d * k;
     }
-    // Camera: rd.xy, then rd.xz, then rd.yz rotations of the original shader, folded into one matrix.
-    const r1 = Math.sin(T * .11) * .075 + P * .17, r2 = px * .075, r3 = py * .05 - P * .045;
-    const rotate = (v) => {
-      let c = Math.cos(r1), s = Math.sin(r1); let a = c * v[0] + s * v[1], b = -s * v[0] + c * v[1]; v[0] = a; v[1] = b;
-      c = Math.cos(r2); s = Math.sin(r2); a = c * v[0] + s * v[2]; b = -s * v[0] + c * v[2]; v[0] = a; v[2] = b;
-      c = Math.cos(r3); s = Math.sin(r3); a = c * v[1] + s * v[2]; b = -s * v[1] + c * v[2]; v[1] = a; v[2] = b;
-      return v;
-    };
-    camRot.set(rotate([1, 0, 0]), 0); camRot.set(rotate([0, 1, 0]), 3); camRot.set(rotate([0, 0, 1]), 6);
-
-    gl.useProgram(program);
-    gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
-    gl.uniform2f(uniforms.pointer, px, py);
-    gl.uniform1f(uniforms.time, T);
-    gl.uniform1f(uniforms.progress, P);
-    gl.uniform1f(uniforms.lightMode, document.documentElement.dataset.theme === 'light' ? 1 : 0);
-    gl.uniform1f(uniforms.travel, (T * 1.15 + P * 9) % 12); // 12 = lcm(4, 6): keeps precision forever
-    gl.uniform1f(uniforms.gateTwist, Math.sin(T * .15) * .22 + P * .55);
-    gl.uniform1f(uniforms.coreSize, 1.18 - P * .12);
-    gl.uniform1f(uniforms.orbitBound, orbit * 1.09 + .5);
-    gl.uniformMatrix2fv(uniforms.slabRot, false, slabRot);
-    gl.uniformMatrix2fv(uniforms.coreRotA, false, coreRotA);
-    gl.uniformMatrix2fv(uniforms.coreRotB, false, coreRotB);
-    gl.uniformMatrix3fv(uniforms.camRot, false, camRot);
-    gl.uniform3fv(uniforms.shardOffset, shardOffset);
-    gl.uniformMatrix2fv(uniforms.shardRot, false, shardRot);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    p.ux += ax * dt; p.uy += ay * dt; p.dx += p.ux * dt; p.dy += p.uy * dt;
+  }
+  function step(dt) {
+    t += dt;
+    for (const o of orbs) {
+      o.x = wrap(o.x + o.vx * dt, -o.r, w + o.r);
+      o.y = wrap(o.y + o.vy * dt, -o.r, h + o.r);
+      const cx = o.x + Math.sin(t * o.bf * 6.283 + o.bp) * o.bob;
+      const cy = o.y + Math.cos(t * o.bf * 4.7 + o.bp) * o.bob * .8;
+      avoid(o, cx + o.dx, cy + o.dy, 170 + o.r * .8, 5200 * o.z, dt);
+    }
+    for (const s of specks) {
+      s.x = wrap(s.x + s.vx * dt, -4, w + 4); s.y = wrap(s.y + s.vy * dt, -4, h + 4);
+      avoid(s, s.x + s.dx, s.y + s.dy, 140, 4200, dt);
+    }
   }
 
-  function frame(now) {
-    raf = 0; if (document.hidden || lost || reduce.matches) { last = 0; return; }
-    const interval = deep ? 50 : 33; // ~30fps in the hero, ~20fps behind the sections
-    if (!last || now - last >= interval) {
-      const gap = last ? now - last : 0;
-      const dt = last ? Math.min(gap / 1000, .1) : 0; last = now; t += dt;
-      const ease = 1 - Math.exp(-dt * 4); x += (tx - x) * ease; y += (ty - y) * ease; scroll += (targetScroll - scroll) * ease;
-      const nowDeep = scroll > 1.05;
-      if (nowDeep !== deep) { deep = nowDeep; slowFrames = []; resize(); } else draw();
-      // Automatic quality: if frames keep arriving late, render fewer pixels.
-      if (gap) {
-        slowFrames.push(gap > interval * 1.45 ? 1 : 0);
-        if (slowFrames.length > 24) slowFrames.shift();
-        if (slowFrames.length === 24 && slowFrames.reduce((a, b) => a + b) > 14 && tier < TIERS.length - 1) {
-          tier++; slowFrames = []; resize();
-        }
+  /* ---------- drawing ---------- */
+  function draw() {
+    const isLight = light(), scrollShift = scrollY;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = isLight ? 'source-over' : 'lighter';
+    for (const o of orbs) {
+      // gentle parallax: near orbs move more when the page scrolls
+      const par = wrap(o.y - scrollShift * .18 * o.z, -o.r, h + o.r) - o.y;
+      const x = o.x + Math.sin(t * o.bf * 6.283 + o.bp) * o.bob + o.dx;
+      const y = o.y + par + Math.cos(t * o.bf * 4.7 + o.bp) * o.bob * .8 + o.dy;
+      const breathe = .78 + .22 * Math.sin(t * o.pf * 6.283 + o.pp);
+      const r = o.r * (.92 + .08 * breathe);
+      ctx.globalAlpha = Math.min(1, o.a * breathe * (isLight ? 1.15 : 1));
+      ctx.drawImage(sprites[o.s], x - r, y - r, r * 2, r * 2);
+      if (o.core) {
+        ctx.globalAlpha = Math.min(1, o.a * 2.6 * breathe) * (isLight ? .5 : 1);
+        const cr = 3 + o.z * 4;
+        ctx.drawImage(coreSprite, x - cr, y - cr, cr * 2, cr * 2);
       }
+    }
+    for (const s of specks) {
+      const tw = .45 + .55 * Math.sin(t * s.tf * 6.283 + s.tp);
+      if (tw <= .05) continue;
+      ctx.globalAlpha = s.a * tw * (isLight ? .7 : 1);
+      const r = s.size * 2.4;
+      ctx.drawImage(coreSprite, s.x + s.dx - r, s.y + s.dy - r, r * 2, r * 2);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------- loop ---------- */
+  let raf = 0, last = 0;
+  function frame(now) {
+    raf = 0;
+    if (document.hidden || reduce.matches) { last = 0; return; }
+    const deep = scrollY > innerHeight * 1.05;
+    const interval = deep ? 50 : 33;
+    if (!last || now - last >= interval - 2) {
+      const dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now;
+      step(dt); draw();
     }
     raf = requestAnimationFrame(frame);
   }
-  function sync() { cancelAnimationFrame(raf); raf = 0; last = 0; slowFrames = []; if (!gl) return; if (!document.hidden && !lost && !reduce.matches) raf = requestAnimationFrame(frame); else if (!lost) draw(); }
-  function onScroll() { targetScroll = Math.min(2.8, Math.max(0, window.scrollY / Math.max(innerHeight, 1))); }
-
-  function start() {
-    gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
-    if (!gl) { stage.classList.add('mv-fallback'); return; }
-    try { setup(); } catch (_) { gl = null; stage.classList.add('mv-fallback'); return; }
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; stage.classList.add('mv-fallback'); sync(); });
-    canvas.addEventListener('webglcontextrestored', () => { try { setup(); lost = false; resize(); sync(); } catch (_) { stage.classList.add('mv-fallback'); } });
-    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    onScroll(); scroll = targetScroll; deep = scroll > 1.05; resize(); sync();
-    requestAnimationFrame(() => stage.classList.add('mv-ready'));
+  function sync() {
+    cancelAnimationFrame(raf); raf = 0; last = 0;
+    if (!document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); else draw();
   }
 
-  window.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; tx = (e.clientX / innerWidth - .5) * 2; ty = (.5 - e.clientY / innerHeight) * 2; }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; });
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+  window.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { px = py = -9999; });
+  window.addEventListener('pointerup', e => { if (e.pointerType === 'touch') px = py = -9999; }, { passive: true });
   let resizeTimer = 0;
-  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); }, { passive: true });
-  document.addEventListener('visibilitychange', sync); reduce.addEventListener('change', sync);
-  window.addEventListener('pageshow', () => { onScroll(); sync(); });
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const ow = w, oh = h; size();
+      const sx = w / ow, sy = h / oh;
+      orbs.concat(specks).forEach(p => { p.x *= sx; p.y *= sy; });
+      draw();
+    }, 120);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', sync);
+  reduce.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
   window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); raf = 0; });
+  new MutationObserver(() => { buildSprites(); draw(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Let the page (text, logo, artwork) paint first; compile the shader afterwards.
-  const kick = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 600 }) : setTimeout(start, 60));
-  if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
+  size(); buildSprites(); populate(); step(0); draw(); sync();
+  requestAnimationFrame(() => stage.classList.add('mv-ready'));
 })();
