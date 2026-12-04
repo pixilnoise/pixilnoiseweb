@@ -18,7 +18,7 @@
     document.documentElement.lang='ja';
   }
 })();
-</script><link rel="stylesheet" href="style.css">
+</script><link rel="stylesheet" href="style.css?v=83">
 <!-- OGP / FAVICON START -->
 <meta name="description" content="pixilnoise Official Website. Music / Sound Design / Rhythm Game / Releases / Commissions.">
 <meta property="og:title" content="pixilnoise // EVENT">
@@ -38,7 +38,7 @@
 <link rel="icon" type="image/png" href="assets/branding/favicon.png">
 <link rel="apple-touch-icon" href="assets/branding/favicon.png">
 <!-- OGP / FAVICON END -->
-<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/motion.css?v=83">
 </head><body class="page-ready"><div class="page-transition"></div><div class="stars" id="stars"></div><div class="cursor-glow" id="cursorGlow"></div><div class="noise"></div>
 <header class="site-header">
 <div class="brand-area">
@@ -89,7 +89,7 @@
 <footer><span>© 2026 PIXILNOISE</span><span>NOISE IS DATA.</span></footer>
 <script>
 document.querySelectorAll('.digital').forEach(el=>setInterval(()=>{if(Math.random()<.55){el.classList.add('flicker');setTimeout(()=>el.classList.remove('flicker'),180)}},1700+Math.random()*2600));
-document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h.startsWith('#')||h.startsWith('mailto:'))return;a.addEventListener('click',e=>{const u=new URL(h,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add('is-leaving');setTimeout(()=>location.href=u.href,520)})});
+document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h.startsWith('#')||h.startsWith('mailto:'))return;a.addEventListener('click',e=>{const u=new URL(h,location.href);if(u.origin!==location.origin)return;e.preventDefault();document.body.classList.add('is-leaving');setTimeout(()=>location.href=u.href,230)})});
 </script>
 <script>
 (function(){
@@ -178,6 +178,5 @@ document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');
   window.addEventListener('pageshow',resetHistoryTransition);
 })();
 </script>
-<script src="assets/js/background.js"></script><script src="assets/js/lang.js"></script><script src="assets/js/theme.js"></script>
-<script src="assets/js/motion.js"></script>
+<script src="assets/js/background.js?v=83"></script><script src="assets/js/lang.js?v=83"></script><script src="assets/js/theme.js?v=83"></script>
 </body></html>

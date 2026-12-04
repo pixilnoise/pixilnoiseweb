@@ -1,7 +1,7 @@
-/* v79 — shared background (stars + cursor glow), lightweight build.
+/* v83 — shared background (stars + cursor glow), lightweight build.
    Replaces the per-page inline script that moved ~100 <span> stars with
    left/top every frame (a layout pass per frame).
-   - stars are drawn on one <canvas> (~30fps), colours read from the .star CSS rule
+   - stars are drawn on one <canvas> (15fps idle / 30fps with the mouse), colours from the .star CSS rule
    - the cursor glow moves with transform only, and stops updating once it settles
    - HOME skips the stars: they sit underneath the opaque 3D stage there
    - everything pauses in hidden tabs and while RANDOM SELECT is open */
@@ -96,27 +96,33 @@
     glow.style.transform = `translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
   }
 
-  /* ---------- loop ---------- */
-  let raf = 0, last = 0, starClock = 0;
+  /* ---------- loop ----------
+     30fps while the cursor is moving / the glow is settling, 15fps idle drift,
+     4 checks a second while RANDOM SELECT is open. Frames are scheduled with a
+     timer, so the page is not woken at every screen refresh. */
+  let raf = 0, timer = 0, last = 0, lastMove = -1e9;
+  function schedule(delay) {
+    if (raf || timer || document.hidden) return;
+    timer = setTimeout(() => { timer = 0; raf = requestAnimationFrame(frame); }, Math.max(0, delay));
+  }
   function frame(now) {
     raf = 0;
     if (document.hidden) { last = 0; return; }
-    const k = last ? Math.min((now - last) / (1000 / 60), 4) : 1; last = now;
-    if (!paused()) {
-      const ease = 1 - Math.pow(1 - .18, k);
-      mx += (tx - mx) * ease; my += (ty - my) * ease;
-      placeGlow();
-      if (ctx && !reduce.matches) {
-        starClock += k; stepStars(k);
-        if (starClock >= 1.9) { starClock = 0; drawStars(); } // ~30fps paint
-      }
-    }
-    const busy = (ctx && !reduce.matches) || Math.abs(tx - mx) > .05 || Math.abs(ty - my) > .05;
-    if (busy) raf = requestAnimationFrame(frame); else last = 0;
+    const k = last ? Math.min((now - last) / (1000 / 60), 5) : 1; last = now;
+    if (paused()) { last = 0; schedule(250); return; }
+    const ease = 1 - Math.pow(1 - .18, k);
+    mx += (tx - mx) * ease; my += (ty - my) * ease;
+    placeGlow();
+    const settling = Math.abs(tx - mx) > .05 || Math.abs(ty - my) > .05;
+    const stars = ctx && !reduce.matches;
+    if (stars) { stepStars(k); drawStars(); }
+    if (settling || now - lastMove < 1500) schedule(33 - 12);
+    else if (stars) schedule(66 - 12);
+    else last = 0; // nothing moving: sleep until the next mouse move
   }
-  const wake = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  const wake = () => schedule(0);
 
-  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; wake(); }, { passive: true });
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); wake(); }, { passive: true });
   addEventListener('resize', () => {
     w = innerWidth; h = innerHeight;
     if (ctx) { sizeCanvas(); buildSprites(); drawStars(); }

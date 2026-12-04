@@ -807,3 +807,28 @@ PIXILNOISE PERSONAL SITE v82 HOME LIGHT FIELD
   ~20fps below it; capped render scale; stops in hidden tabs; prefers-reduced-motion
   shows a still frame. Nebula is CSS (transform animation on the compositor).
 - Page layout, text, release cards and all other pages are unchanged.
+
+
+PIXILNOISE PERSONAL SITE v83 3D REMOVED / LIGHTWEIGHT 2
+=======================================================
+- Base: v82.
+3D removed completely
+- assets/js/motion.js (WebGL scene + its loader) is DELETED. It was also loaded on
+  every non-HOME page for nothing; those tags are gone.
+- HOME light field now lives in assets/js/home-lights.js (HOME only).
+- motion.css: all v74 artwork-crossfade / v75–v79 3D stage rules removed;
+  HOME background classes renamed to .home-bg / .home-bg-stage / .home-bg-canvas.
+- All local CSS/JS links carry ?v=83 so browsers fetch the new files instead of
+  an old cached copy (bump the number when these files change again).
+Lightweight
+- Animation loops are timer-scheduled instead of running at every screen refresh:
+  HOME lights 30fps with the mouse / 20fps idle / 15fps below the hero;
+  background stars 30fps with the mouse / 15fps idle; glow sleeps when still.
+- RELEASE: RANDOM SELECT pulse no longer animates box-shadow (repaint every frame);
+  card float and COMING SOON noise pause while the card is off screen.
+- Revealed elements drop will-change (no more dozens of permanent GPU layers).
+- Cursor glow uses normal transparency instead of mix-blend-mode.
+- Page change: fade-out 0.52s -> 0.22s (link delay 520ms -> 230ms), fade-in 0.72s -> 0.38s.
+- Idle rendering work measured in headless Chrome (main thread, ms per second):
+  RELEASE ~141 -> ~21, CONTACT ~69 -> ~12, WORKS ~29 -> ~8, HOME ~50 -> ~42.
+Upload note: delete assets/js/motion.js from the repository.
