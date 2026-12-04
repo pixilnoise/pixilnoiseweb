@@ -702,3 +702,45 @@ PIXILNOISE PERSONAL SITE v77 CATACLYSM WORLD A RELEASE
 - HOME LATEST RELEASE and its latest four cards stay unchanged because
   the new entry's stated release date is 2026/06/15, earlier than their dates.
 - The existing site structure and other artwork/assets are unchanged.
+
+
+PIXILNOISE PERSONAL SITE v79 LIGHTWEIGHT
+========================================
+- Base: v78 worlds update. Content, links, release data and page design unchanged.
+
+HOME 3D background (assets/js/motion.js)
+- Same scene, same look. The shader now gets its per-frame values (rotations,
+  orbit positions, camera) from JavaScript instead of recomputing them for every
+  pixel and every ray step; the octagon gates use a fold instead of atan/cos; the
+  core + 6 shards are skipped via a bounding sphere when a ray is far from them;
+  normals use 4 samples instead of 6. Pixel-for-pixel comparison against v78:
+  average difference ~0.1/255.
+- Render size is capped by a pixel budget and steps down automatically if
+  frames keep arriving late (slow GPUs / phones).
+- After scrolling past the hero, the scene drops to ~20fps at half the pixels
+  (it is behind translucent sections there).
+- WebGL starts after the page has loaded, then fades in, so text, logo and
+  artwork appear first.
+- Software-renderer benchmark: ~5x less work per frame in the hero,
+  ~11x less work per second below the hero.
+
+Whole site
+- Background stars: one <canvas> instead of ~100 <span> elements moved with
+  left/top every frame (which forced a layout pass per frame). Shared file:
+  assets/js/background.js. The old inline star code was removed from every page.
+  HOME no longer animates stars (they were hidden under the 3D stage anyway).
+- Cursor glow moves with transform only and stops updating once it settles.
+- Removed backdrop-filter blur from the header, the HOME latest-release card and
+  the small labels on jacket art (their backgrounds are already 84-95% opaque).
+- Artwork converted to WebP, max 800px (shown at <= ~360 CSS px):
+  assets/releases 38MB -> 1.5MB. Logo PNG -> lossless WebP (186KB -> 68KB).
+  RELEASE page first load: ~37.5MB -> ~1.4MB. HOME: ~4.5MB -> ~0.55MB.
+- Images below the first screen use loading="lazy" decoding="async".
+- HOME clock reuses its date formatters and skips work in hidden tabs.
+- ogp.jpg / favicon.png are unchanged (external services expect them).
+
+Upload note
+- The old .png/.jpg files in assets/releases/ and assets/branding/assets_logo.png
+  are no longer referenced. Delete them from the GitHub repository to keep it small
+  (keep favicon.png, assets_icon.png and ogp.jpg).
+- When adding new jackets, a WebP around 800x800 keeps pages light.

@@ -5,9 +5,9 @@ html[data-theme="light"]{--motion-accent:#315783;--motion-ink:49,87,131}
 .hero:before{display:none}
 .mv-stage{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#03060c}
 .mv-art{position:absolute;inset:-8%;background-position:75% 45%;background-size:cover;filter:grayscale(1) contrast(1.2);opacity:0;animation:mvArtwork 36s linear infinite;will-change:transform,opacity}
-.mv-art.a{background-image:url('../releases/jcore_tte_kou_tsukureba_iinoka.png')}
-.mv-art.b{background-image:url('../releases/dubstop.jpg');animation-delay:-24s}
-.mv-art.c{background-image:url('../releases/kesshoku_record.jpg');animation-delay:-12s}
+.mv-art.a{background-image:url('../releases/jcore_tte_kou_tsukureba_iinoka.webp')}
+.mv-art.b{background-image:url('../releases/dubstop.webp');animation-delay:-24s}
+.mv-art.c{background-image:url('../releases/kesshoku_record.webp');animation-delay:-12s}
 .mv-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03060cf5 0%,#03060cce 36%,#03060c40 78%),linear-gradient(0deg,#03060c,transparent 45%)}
 .mv-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.8}
 .hero-copy{position:relative;z-index:2;max-width:760px;width:100%}
@@ -63,3 +63,15 @@ html[data-theme="light"] .mv-home .mv-stage:after{background:linear-gradient(90d
 html[data-theme="light"] .mv-home main>.section{background:rgba(237,241,247,.86)}
 @media(min-width:1101px){.mv-home .hero-copy{max-width:58%}.mv-home .hero-logo{max-width:100%}}
 @media(max-width:600px){.mv-home .hero{min-height:810px}.mv-home .mv-stage:after{background:rgba(3,6,12,.52)}html[data-theme="light"] .mv-home .mv-stage:after{background:rgba(237,241,247,.62)}}
+
+/* v79 — lightweight: canvas fades in once WebGL is ready (it now starts after page load). */
+.mv-home .mv-canvas{opacity:0;transition:opacity .9s ease}
+.mv-home .mv-ready .mv-canvas{opacity:1}
+
+/* v79 — lightweight: no backdrop blur on panels that are already near-opaque.
+   Each backdrop-filter re-blurs whatever is behind it whenever that changes
+   (the 3D stage / star canvas repaint many times a second), for almost no visible gain. */
+.site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-latest-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,10,18,.9)!important}
+html[data-theme="light"] .hero-latest-card{background:#f7f9fcf0!important}
+.release-open-mark,.jacket-ui-frame .jacket-ui-code,.release-type-badge{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
