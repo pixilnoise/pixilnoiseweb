@@ -744,3 +744,36 @@ Upload note
   are no longer referenced. Delete them from the GitHub repository to keep it small
   (keep favicon.png, assets_icon.png and ogp.jpg).
 - When adding new jackets, a WebP around 800x800 keeps pages light.
+
+
+PIXILNOISE PERSONAL SITE v80 RELEASE BATCH + AUTO TAGS
+======================================================
+- Base: v79 LIGHTWEIGHT.
+Added releases (newest first):
+- cosmoxerex 【from 2026春M3】 BPM 190 / 2026/11/18 / 2:35 / NEUROBASS / RHYTHM GAME / CHAOS
+- Anemone Mirage 【第5回プロセカULTIMATE応募楽曲】 pixilnoise feat. Miku Hatsune
+  BPM 262–305 (sorted as 305) / 2026/10/30 / 2:02 / VOCALOID / RHYTHM GAME / HARDCORE
+- Magical Overdrive 【from 2026春M3】 BPM 190 / 2026/10/28 / 1:57 / HAPPY HARDCORE / RHYTHM GAME / J-CORE
+- Skyline Overdrive 【from Roblox】 BPM 187 / 2026/10/26 / 2:09 / J-CORE / GAME MUSIC / DARK SYNTHWAVE / COMMISSION
+- セイクリッド ルイン pixilnoise remix BPM 215 / 2026/09/27 / 2:01 / GOTHIC HARDCORE / RHYTHM GAME / HARDCORE / REMIX
+Artwork: assets/releases/{cosmoxerex, anemone_mirage, magical_overdrive,
+skyline_overdrive, sacred_ruin_pixilnoise_remix}.webp (ARTWORK // 24-28)
+HOME: LATEST RELEASE = cosmoxerex, latest four = the four newest.
+
+Automatic badges / filter categories: assets/js/release-tags.js (HOME + RELEASE)
+- Badges are no longer written in the HTML; they are generated:
+  REMIX      "remix" in the title (or hint)
+  ALBUM      "ep" / "album" as a word in the title, e.g. 【from ○○ ep】
+  COLLAB     " x " / " × " / " & " in the artist line (feat. is not collab)
+  COMMISSION hint only: data-tags="commission"
+- Filter categories come from the GENRE line + hint words when a card has no
+  data-categories. Older cards keep their hand-set data-categories.
+  HARD: hardcore / speedcore / artcore / j-core / rhythm game / dubstep / neuro ...
+  MELODIC: melodic   VOCAL: vocal / vocaloid / 歌もの / feat.
+  POP: pop / kawaii  EXPERIMENTAL: experimental / くせもの / ???
+- Hint words go in data-tags (Japanese OK). Prefix "-" to cancel one: data-tags="-melodic".
+  Checked against all 23 existing cards: same badges and categories as before.
+
+Adding a song: copy a card in release.html, change title / artist / BPM / length /
+date / GENRE line / jacket / link, and put your notes in data-tags, e.g.
+  data-tags="melodic 歌もの くせもの commission"
