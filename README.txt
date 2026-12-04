@@ -777,3 +777,18 @@ Automatic badges / filter categories: assets/js/release-tags.js (HOME + RELEASE)
 Adding a song: copy a card in release.html, change title / artist / BPM / length /
 date / GENRE line / jacket / link, and put your notes in data-tags, e.g.
   data-tags="melodic 歌もの くせもの commission"
+
+
+PIXILNOISE PERSONAL SITE v81 WORKS UPDATE
+=========================================
+- Base: v80 (with Anemone Mirage "feat. Miku Hatsune" and CHAOS fixes).
+WORKS > GENERAL WORKS (now 03 PROJECTS), newest first:
+- WORK // 003 Skyline Overdrive — 2026 / GAME MUSIC / COMMISSION
+  VGen経由の依頼で楽曲制作 / Robloxゲームの紹介動画・ゲーム内BGMとして使用
+  Commissioned via VGen for a Roblox game, used in its promotional video and as in-game music.
+  Link: https://youtu.be/h4TTgfaZqEg
+WORKS > RHYTHM GAME WORKS (now 02 PROJECTS), newest first:
+- WORK // RG02 Primordial World B — 2026 / RHYTHM GAME / ADOPTED
+  8ave.-オクターブ- 第2回楽曲公募 / 過去作「Primordial World B」採用
+  Previously released track selected in the 2nd 8ave. -Octave- Music Contest.
+  Link: announcement post on X https://twitter.com/8ave_official/status/2121543672995234049
