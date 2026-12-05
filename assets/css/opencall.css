@@ -275,3 +275,47 @@ html[data-theme="light"] .oc-btn:hover{box-shadow:0 14px 28px -16px rgba(47,91,1
 /* link buttons: keep the button's own text colour (".oc a" would otherwise win) */
 .oc a.oc-btn{color:var(--oc-text)}
 .oc a.oc-btn-primary,.oc a.oc-btn-primary:hover{color:var(--oc-bg)}
+
+/* ===== v89: planned tag, info sections, grouped terms, longer timeline ===== */
+.oc-planned{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid var(--oc-accent);color:var(--oc-accent);font:700 10px/1.3 var(--oc-font);font-style:normal;letter-spacing:.1em;vertical-align:2px}
+.oc-legend .oc-planned{margin-left:14px}
+.oc-section-note{margin:26px 0 0;font-size:12px;line-height:1.8;color:var(--oc-muted)}
+
+/* timeline: 5 per row, each item draws its own line so wrapped rows keep it */
+.oc-timeline{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:46px}
+.oc-timeline:before{display:none}
+.oc-timeline li:after{content:"";position:absolute;left:0;right:0;top:44px;height:1px;background:var(--oc-line2);z-index:-1}
+.oc-timeline li{isolation:isolate}
+.oc-tl-date{font-size:17px}
+.oc-tl-date small{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--oc-hot)}
+.oc-tl-label .oc-planned{margin-left:6px}
+
+/* info sections (benefits, release, policy) */
+.oc-info{display:grid;grid-template-columns:1fr;margin:0;border-top:1px solid var(--oc-line2)}
+.oc-info>div{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:20px;padding:16px 4px;border-bottom:1px solid var(--oc-line)}
+.oc-info dt{font:700 12px/1.7 var(--oc-font);letter-spacing:.12em;color:var(--oc-muted)}
+.oc-info dd{margin:0;font-size:15px;font-weight:700;line-height:1.7}
+.oc-notes{list-style:none;margin:22px 0 0;padding:0}
+.oc-notes li{position:relative;padding:6px 0 6px 20px;font-size:13px;line-height:1.8;color:var(--oc-muted)}
+.oc-notes li:before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border:1px solid var(--oc-accent);transform:rotate(45deg)}
+
+/* terms */
+.oc-terms-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 16px;font-size:12px;letter-spacing:.08em;color:var(--oc-muted)}
+.oc-terms-meta b{color:var(--oc-text)}
+.oc-terms-group+.oc-terms-group{margin-top:34px}
+.oc-terms-title{margin:0 0 6px;padding-left:12px;border-left:3px solid var(--oc-accent);font:800 15px/1.4 var(--oc-font);letter-spacing:.06em}
+.oc-terms li>div{min-width:0}
+.oc-sublist{margin:8px 0 2px;padding-left:18px;font-size:13px;line-height:1.9;color:var(--oc-muted)}
+.oc-sublist li{display:list-item;padding:0;border:0}
+
+@media(max-width:1100px){
+  .oc-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .oc-timeline li:after{display:none}
+}
+@media(max-width:700px){
+  .oc-timeline{grid-template-columns:1fr;row-gap:0}
+  .oc-info>div{grid-template-columns:1fr;gap:4px}
+}
+/* terms read top to bottom: one column, comfortable measure */
+.oc-terms{columns:1;max-width:980px}
+.oc-terms-meta,.oc-draft{max-width:980px}

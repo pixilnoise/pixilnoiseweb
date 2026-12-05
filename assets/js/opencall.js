@@ -42,13 +42,16 @@
     preview: 'PREVIEW',
     resultsLink: { ja: '結果発表を見る', en: 'VIEW RESULTS' },
     backEvent: { ja: 'EVENTに戻る', en: 'BACK TO EVENT' },
+    planned: { ja: '予定', en: 'PLANNED' },
+    termsVersion: { ja: '規約バージョン', en: 'VERSION' },
+    termsUpdated: { ja: '最終更新', en: 'LAST UPDATED' },
     sections: {
-      about: { no: '01', en: 'ABOUT', ja: '企画概要' },
-      requirements: { no: '02', en: 'REQUIREMENTS', ja: '募集要項' },
-      schedule: { no: '03', en: 'SCHEDULE', ja: 'スケジュール' },
-      submit: { no: '04', en: 'HOW TO SUBMIT', ja: '応募方法' },
-      terms: { no: '05', en: 'TERMS & RIGHTS', ja: '提出規約' },
-      faq: { no: '06', en: 'FAQ', ja: 'よくある質問' }
+      about: { en: 'ABOUT', ja: '企画概要' },
+      requirements: { en: 'REQUIREMENTS', ja: '募集要項' },
+      schedule: { en: 'SCHEDULE', ja: 'スケジュール' },
+      submit: { en: 'HOW TO SUBMIT', ja: '応募方法' },
+      terms: { en: 'TERMS & RIGHTS', ja: '提出規約' },
+      faq: { en: 'FAQ', ja: 'よくある質問' }
     }
   };
 
@@ -73,7 +76,9 @@
   }
   const deadline = () => {
     const item = (C.schedule || []).find(s => s.key === 'deadline');
-    return item ? fmtDate(item.date) : null;
+    if (!item) return null;
+    const d = fmtDate(item.date);
+    return d && item.time ? `${d} ${item.time}` : d;
   };
 
   /* ---------- pieces ---------- */
@@ -109,15 +114,19 @@
     return `<a class="oc-btn oc-btn-ghost" href="${esc(shareHref())}" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">𝕏</b><span>${T(UI.share)}</span></a>` +
       `<button class="oc-btn oc-btn-ghost" type="button" data-oc-copy><span>${T(UI.copy)}</span></button>`;
   }
-  function value(v, tentative) {
+  const plannedTag = () => `<em class="oc-planned">${T(UI.planned)}</em>`;
+  function value(v, tentative, planned) {
     const text = t(v);
-    const mark = tentative ? `<em class="oc-tbc">${T(UI.tbc)}</em>` : '';
+    const mark = (tentative ? `<em class="oc-tbc">${T(UI.tbc)}</em>` : '') + (planned ? plannedTag() : '');
     return text == null ? `<span class="oc-tba">${UI.tba}</span>${mark}` : `${esc(text)}${mark}`;
   }
-  function head(key) {
-    const s = UI.sections[key];
-    return `<header class="oc-head"><p class="oc-eyebrow"><span>${s.no}</span> // ${s.en}</p><h2>${esc(lang() === 'en' ? s.en : s.ja)}</h2></header>`;
+  // s = { en: 'ABOUT', ja: '企画概要' } (built-in) or { title: {ja, en} } (info sections)
+  function head(s, no) {
+    const en = s.en || (s.title && s.title.en) || '';
+    const ja = s.ja || (s.title && s.title.ja) || en;
+    return `<header class="oc-head"><p class="oc-eyebrow"><span>${no}</span> // ${esc(en.toUpperCase())}</p><h2>${esc(lang() === 'en' ? en : ja)}</h2></header>`;
   }
+  const pad = (n) => String(n).padStart(2, '0');
   const reveal = (first) => (first ? 'reveal-on-scroll' : 'reveal-on-scroll is-visible');
 
   function heroVisual() {
@@ -144,6 +153,76 @@
       <text class="oc-disc-mark" x="250" y="228" text-anchor="middle">Ø</text>
       <text class="oc-disc-sub" x="250" y="292" text-anchor="middle">${esc(C.hero.albumTitle || 'COMPILATION')}</text>
     </svg>`;
+  }
+
+  /* ---------- sections ---------- */
+  const DEFAULT_ORDER = ['about', 'requirements', 'schedule', 'submit', 'terms', 'faq'];
+  const BUILDERS = {
+    about: (R, no) => `<section class="oc-section oc-about ${R}" id="about">${head(UI.sections.about, no)}
+  <div class="oc-about-body">${(C.about || []).map(p => `<p>${T(p)}</p>`).join('')}</div>
+</section>`,
+
+    requirements: (R, no) => `<section class="oc-section ${R}" id="requirements">${head(UI.sections.requirements, no)}
+  <dl class="oc-req">${(C.requirements || []).map((r, i) => `
+    <div class="oc-req-item"><dt><span>${pad(i + 1)}</span>${T(r.label)}</dt><dd>${value(r.value, r.tentative, r.planned)}</dd></div>`).join('')}
+  </dl>
+  <p class="oc-legend"><em class="oc-tbc">${T(UI.tbc)}</em>${lang() === 'en' ? 'Provisional — may change when submissions open.' : '仮の条件です。正式な募集開始時に変更される可能性があります。'}${plannedTag()}${lang() === 'en' ? 'Planned — not final yet.' : '予定（未確定）'}<span class="oc-tba">${UI.tba}</span>${lang() === 'en' ? 'To be announced.' : '未定・後日発表'}</p>
+</section>`,
+
+    schedule: (R, no) => `<section class="oc-section ${R}" id="schedule">${head(UI.sections.schedule, no)}
+  <ol class="oc-timeline">${(C.schedule || []).map((s, i) => {
+    const d = fmtDate(s.date);
+    return `<li class="${s.key === 'deadline' ? 'is-key' : ''}"><span class="oc-tl-no">${pad(i + 1)}</span><span class="oc-tl-date">${d ? esc(d) : `<span class="oc-tba">${UI.tba}</span>`}${s.time ? `<small>${esc(s.time)}</small>` : ''}</span><span class="oc-tl-label">${T(s.label)}${s.planned ? plannedTag() : ''}</span></li>`;
+  }).join('')}</ol>
+  ${C.scheduleNote ? `<p class="oc-section-note">${T(C.scheduleNote)}</p>` : ''}
+</section>`,
+
+    submit: (R, no) => `<section class="oc-section ${R}" id="submit">${head(UI.sections.submit, no)}
+  <div class="oc-submit">
+    <ol class="oc-steps">${(C.steps || []).map((s, i) => `<li><span>STEP ${pad(i + 1)}</span><p>${T(s)}</p></li>`).join('')}</ol>
+    <div class="oc-prep">
+      <h3>${T(UI.submitInfo)}</h3>
+      <ul>${(C.submitInfo || []).map(s => `<li><span>${T(s.label)}</span><em class="${s.optional ? 'is-opt' : 'is-req'}">${T(s.optional ? UI.optional : UI.required)}</em></li>`).join('')}</ul>
+      <div class="oc-actions">${formBtn('oc-btn-primary')}${discordBtn()}</div>
+    </div>
+  </div>
+</section>`,
+
+    terms: (R, no) => {
+      // terms: flat list, or groups { title, items }. Items may carry a sub-list: { ja, en, list: [...] }.
+      const groups = (C.terms || []).length && C.terms[0].items ? C.terms : [{ items: C.terms || [] }];
+      let n = 0;
+      const meta = C.termsMeta ? `<p class="oc-terms-meta"><span>${T(UI.termsVersion)}: <b>${T(C.termsMeta.version)}</b></span><span>${T(UI.termsUpdated)}: <b>${esc(fmtDate(C.termsMeta.updated) || '')}</b></span></p>` : '';
+      return `<section class="oc-section ${R}" id="terms">${head(UI.sections.terms, no)}
+  ${meta}
+  ${C.termsFinal ? '' : `<p class="oc-draft"><b>${T(UI.draftTag)}</b><span>${T(UI.draft)}</span></p>`}
+  ${groups.map(g => `<div class="oc-terms-group">${g.title ? `<h3 class="oc-terms-title">${T(g.title)}</h3>` : ''}
+    <ol class="oc-terms">${g.items.map(it => `<li><span>${pad(++n)}</span><div><p>${T(it)}</p>${it.list ? `<ul class="oc-sublist">${it.list.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ol>
+  </div>`).join('')}
+</section>`;
+    },
+
+    faq: (R, no) => `<section class="oc-section ${R}" id="faq">${head(UI.sections.faq, no)}
+  <div class="oc-faq">${(C.faq || []).map((f, i) => `
+    <details data-faq="${i}"><summary><span class="oc-faq-q">Q${pad(i + 1)}</span><span>${T(f.q)}</span><i aria-hidden="true"></i></summary>
+      <div class="oc-faq-a">${f.a == null
+        ? `<p><span class="oc-tba">${UI.tba}</span>${f.note ? T(f.note) : T(UI.tbaNote)}</p>`
+        : `<p>${T(f.a)}</p>`}</div>
+    </details>`).join('')}
+  </div>
+</section>`
+  };
+  // Free-form info sections from the settings: C.info[key] = { title: {ja,en}, rows: [{label, value, planned, tentative}], notes: [...] }
+  function infoSection(key, R, no) {
+    const cfg = C.info[key];
+    return `<section class="oc-section oc-info-section ${R}" id="${esc(key)}">${head(cfg, no)}
+  ${cfg.rows ? `<dl class="oc-info">${cfg.rows.map(r => `<div><dt>${T(r.label)}</dt><dd>${value(r.value, r.tentative, r.planned)}</dd></div>`).join('')}</dl>` : ''}
+  ${cfg.notes ? `<ul class="oc-notes">${cfg.notes.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : ''}
+</section>`;
+  }
+  function sectionsHtml(R) {
+    const order = (C.sections || DEFAULT_ORDER).filter(k => BUILDERS[k] || (C.info && C.info[k]));
+    return order.map((k, i) => (BUILDERS[k] ? BUILDERS[k](R, pad(i + 1)) : infoSection(k, R, pad(i + 1)))).join('\n\n');
   }
 
   /* ---------- page ---------- */
@@ -177,49 +256,7 @@
 
 ${status === 'coming-soon' ? `<div class="oc-notice" role="note"><b>COMING SOON</b><span>${T(C.statusNotes['coming-soon'])}</span></div>` : ''}
 
-<section class="oc-section oc-about ${R}" id="about">${head('about')}
-  <div class="oc-about-body">${(C.about || []).map(p => `<p>${T(p)}</p>`).join('')}</div>
-</section>
-
-<section class="oc-section ${R}" id="requirements">${head('requirements')}
-  <dl class="oc-req">${(C.requirements || []).map((r, i) => `
-    <div class="oc-req-item"><dt><span>${String(i + 1).padStart(2, '0')}</span>${T(r.label)}</dt><dd>${value(r.value, r.tentative)}</dd></div>`).join('')}
-  </dl>
-  <p class="oc-legend"><em class="oc-tbc">${T(UI.tbc)}</em>${lang() === 'en' ? 'Provisional — may change when submissions open.' : '仮の条件です。正式な募集開始時に変更される可能性があります。'}<span class="oc-tba">${UI.tba}</span>${lang() === 'en' ? 'To be announced.' : '未定・後日発表'}</p>
-</section>
-
-<section class="oc-section ${R}" id="schedule">${head('schedule')}
-  <ol class="oc-timeline">${(C.schedule || []).map((s, i) => {
-    const d = fmtDate(s.date);
-    return `<li class="${s.key === 'deadline' ? 'is-key' : ''}"><span class="oc-tl-no">${String(i + 1).padStart(2, '0')}</span><span class="oc-tl-date">${d ? esc(d) : `<span class="oc-tba">${UI.tba}</span>`}</span><span class="oc-tl-label">${T(s.label)}</span></li>`;
-  }).join('')}</ol>
-</section>
-
-<section class="oc-section ${R}" id="submit">${head('submit')}
-  <div class="oc-submit">
-    <ol class="oc-steps">${(C.steps || []).map((s, i) => `<li><span>STEP ${String(i + 1).padStart(2, '0')}</span><p>${T(s)}</p></li>`).join('')}</ol>
-    <div class="oc-prep">
-      <h3>${T(UI.submitInfo)}</h3>
-      <ul>${(C.submitInfo || []).map(s => `<li><span>${T(s.label)}</span><em class="${s.optional ? 'is-opt' : 'is-req'}">${T(s.optional ? UI.optional : UI.required)}</em></li>`).join('')}</ul>
-      <div class="oc-actions">${formBtn('oc-btn-primary')}${discordBtn()}</div>
-    </div>
-  </div>
-</section>
-
-<section class="oc-section ${R}" id="terms">${head('terms')}
-  ${C.termsFinal ? '' : `<p class="oc-draft"><b>${T(UI.draftTag)}</b><span>${T(UI.draft)}</span></p>`}
-  <ol class="oc-terms">${(C.terms || []).map((s, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${T(s)}</p></li>`).join('')}</ol>
-</section>
-
-<section class="oc-section ${R}" id="faq">${head('faq')}
-  <div class="oc-faq">${(C.faq || []).map((f, i) => `
-    <details data-faq="${i}"><summary><span class="oc-faq-q">Q${String(i + 1).padStart(2, '0')}</span><span>${T(f.q)}</span><i aria-hidden="true"></i></summary>
-      <div class="oc-faq-a">${f.a == null
-        ? `<p><span class="oc-tba">${UI.tba}</span>${f.note ? T(f.note) : T(UI.tbaNote)}</p>`
-        : `<p>${T(f.a)}</p>`}</div>
-    </details>`).join('')}
-  </div>
-</section>
+${sectionsHtml(R)}
 
 <section class="oc-cta ${R}">
   <div><p class="oc-kicker"><span>${esc(C.hero.kicker)} // ${esc(C.hero.title)}</span></p><p class="oc-cta-host">${T(C.hero.host || '')}</p><p class="oc-cta-title">${esc(C.hero.albumTitle || C.hero.team)}</p><p class="oc-cta-sub">${esc(C.hero.team)} — ${esc(C.hero.album)}</p>${statusChip('is-small')}</div>
