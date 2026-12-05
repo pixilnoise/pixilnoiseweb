@@ -832,3 +832,99 @@ Lightweight
 - Idle rendering work measured in headless Chrome (main thread, ms per second):
   RELEASE ~141 -> ~21, CONTACT ~69 -> ~12, WORKS ~29 -> ~8, HOME ~50 -> ~42.
 Upload note: delete assets/js/motion.js from the repository.
+
+
+PIXILNOISE PERSONAL SITE v84 OPEN CALL — 2027 SPRING M3
+=======================================================
+- Base: v83. No existing page or feature removed.
+New files
+- opencall-2027-spring-m3.html     Open-call page (direct URL for sharing on X):
+  https://pixilnoise.github.io/pixilnoiseweb/opencall-2027-spring-m3.html
+  Own <title>, description, canonical, OGP and X card.
+- assets/opencall/2027-spring-m3.js  SETTINGS: every text (JA/EN), status, Discord URL,
+  requirements, schedule dates, steps, terms, FAQ. Edit only this file.
+- assets/opencall/ogp-2027-spring-m3.jpg  1200x630 share image (typography + SVG, no AI image;
+  no status text on it, so it stays valid when the status changes).
+- assets/js/opencall.js   Renderer (shared by future open calls).
+- assets/css/opencall.css Styles (shared by future open calls).
+Changed files
+- event.html: new card "2027 SPRING M3 — OPEN CALL" (links to the page; its status label
+  follows the settings file).
+- assets/js/lang.js: English for the EVENT card text. All pages: lang.js?v=84.
+
+Settings to fill in later (assets/opencall/2027-spring-m3.js)
+- status: 'coming-soon' -> 'open' -> 'closed' -> 'results'
+  (check other states without publishing: add ?preview=open to the page URL)
+- discordInvite: 'https://discord.gg/...'  (empty = all 3 Discord buttons disabled)
+- schedule[].date: 'YYYY-MM-DD' or text; null = TBA. key 'deadline' also shows in the hero.
+- requirements: values and tentative:true (仮 mark); REWARD is null (TBA)
+- termsFinal: true once the terms are official (removes the DRAFT notice)
+- faq[].a: null = TBA. Only fill when decided.
+- results.url: announcement link for the RESULTS state.
+- OGP text in opencall-2027-spring-m3.html <head> says "募集準備中" in the description:
+  update it when submissions open.
+
+Reusing for a future open call
+1. Copy assets/opencall/2027-spring-m3.js to assets/opencall/<new-id>.js and edit.
+2. Copy opencall-2027-spring-m3.html to opencall-<new-id>.html; change <title>,
+   description, og:/twitter: tags, og:url, og:image, and the settings <script src>.
+3. Add an EVENT card linking to it with data-opencall-status="<new-id>"
+   (load that settings file + opencall.js on event.html).
+
+
+PIXILNOISE PERSONAL SITE v85 OPEN CALL DESIGN TONE-DOWN
+=======================================================
+- Base: v84.
+- Open-call page: rhythm-game motifs removed (lanes, falling notes, judgement line, code text,
+  slanted title). Hero visual is now a compilation disc: grooves, 12 track-slot arcs, the
+  album name around the label, turning very slowly (stops for reduced motion).
+- Share image assets/opencall/ogp-2027-spring-m3.jpg redrawn with the same disc.
+- Page text / settings unchanged (edit assets/opencall/2027-spring-m3.js).
+- opencall.css / opencall.js loaded with ?v=85.
+
+Local preview note
+- Do not open the HTML straight from inside the .zip: Windows then extracts only that one
+  HTML file to a Temp folder, so CSS / scripts / images are missing and the page breaks
+  (huge black icons). Right-click the zip > "すべて展開" (Extract All), then open the
+  extracted index.html.
+
+
+PIXILNOISE PERSONAL SITE v86 XERØ//POINT / LIGHT FIELD
+======================================================
+- Base: v85.
+Light field ("fuyofuyo" lights that run from the cursor)
+- assets/js/lights.js replaces assets/js/home-lights.js (delete the old file from the repo).
+  Any page with <body data-lights> gets it: now HOME and the open-call page.
+- Brighter, larger and a few more lights than v83. Same frame-rate limits (30/20/15fps).
+- OS "reduce motion" setting: one still frame (no drifting), by design.
+- background.js skips its own stars on data-lights pages (they would be hidden anyway).
+Open call content (assets/opencall/2027-spring-m3.js)
+- Album title: XERØ//POINT. Host: pixilnoise. Wording unified as "pixilnoise主催 ØVERCORE sound team".
+- Discord invite set: https://discord.gg/v8c6NS2HtG (all Discord buttons active).
+- New setting submitFormUrl: entry-form URL. The form button is active only when
+  status is 'open' and the URL is set; otherwise "応募フォーム 準備中".
+- Genre: no restriction (tracks for rhythm games). Length 2–3 min (flexible). Fee: free.
+  1 track per person (a collaboration counts as a separate artist name). New tracks only.
+  Vocals OK. Selection quality judged by the organizers. Creators may publish their track
+  from one week after the CD release. No need to attend M3. Reward still TBA.
+- Terms: 01 now says new/unreleased original; publishing rule added; terms still DRAFT.
+Open call UI
+- Hero settles in line by line on open; FAQ slides open/closed; buttons, FAQ rows and the
+  EVENT card lift slightly on hover. Panels are translucent so the lights show through.
+- OGP title/description/image updated (XERØ//POINT, pixilnoise主催).
+Cache versions: lights.js / opencall.* / background.js / motion.css ?v=86, lang.js ?v=86.
+
+
+PIXILNOISE PERSONAL SITE v87 LIGHTWEIGHT 3
+==========================================
+- Base: v86.
+- Light field (assets/js/lights.js): drawn at half resolution and stretched by CSS
+  (soft glow looks the same, 4x fewer pixels per frame); slightly fewer lights/specks;
+  10fps once the first screen is scrolled away.
+- HOME / open call: the background nebula glow is now static (its endless CSS animation
+  kept the screen redrawing about 60 times a second).
+- Open call: the disc no longer rotates (rotating an SVG repaints it every frame; idle
+  layout went from ~21/s to 0 and repaints from ~17/s to 0).
+- FAQ: answers fade / slide in with transform + opacity only. v86 animated the height,
+  which recalculated the page layout every frame and stuttered.
+- Cache versions: lights.js / opencall.* / motion.css ?v=87.

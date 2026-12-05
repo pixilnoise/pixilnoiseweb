@@ -107,3 +107,17 @@
   // Exposed for checking in the browser console: pixilnoiseReleaseTags(card)
   window.pixilnoiseReleaseTags = analyse;
 })();
+
+/* v83 — RELEASE: run the idle float / COMING SOON noise animations only for cards
+   that are on (or near) the screen. Off-screen cards get .is-offscreen, which
+   pauses their animations (see motion.css). */
+(() => {
+  'use strict';
+  if (!document.body.classList.contains('release-page') || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e =>
+    e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  document.querySelectorAll('#releaseGrid .release-library-card').forEach(card => {
+    card.classList.add('is-offscreen');
+    io.observe(card);
+  });
+})();

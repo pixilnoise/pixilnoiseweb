@@ -2,6 +2,7 @@
   const root = document.documentElement;
   const STORAGE_KEY = 'pixilnoise-language-v1';
   const TEXT_MAP = {
+  "pixilnoise主催 ØVERCORE sound team 1st Compilation Album「XERØ//POINT」の楽曲公募。募集要項・スケジュールはこちら。": "Music open call for “XERØ//POINT”, the 1st Compilation Album by ØVERCORE sound team, hosted by pixilnoise. Requirements and schedule here.",
   "実績": "WORKS",
   "依頼": "REQUEST",
   "pixilnoiseについて。": "About pixilnoise.",
