@@ -928,3 +928,16 @@ PIXILNOISE PERSONAL SITE v87 LIGHTWEIGHT 3
 - FAQ: answers fade / slide in with transform + opacity only. v86 animated the height,
   which recalculated the page layout every frame and stuttered.
 - Cache versions: lights.js / opencall.* / motion.css ?v=87.
+
+
+PIXILNOISE PERSONAL SITE v88 AI TRAINING OPT-OUT
+================================================
+- Base: v87.
+- Every page: <meta name="robots" content="noai, noimageai"> (a "do not use for AI
+  training" marker; not an official standard, honoured by some crawlers only).
+- robots.txt (delivered separately) blocks AI-training crawlers (GPTBot, ClaudeBot,
+  anthropic-ai, Google-Extended, Applebot-Extended, CCBot, Bytespider, meta-externalagent,
+  cohere) and allows everything else (Google / Bing / AI search keep working).
+  IMPORTANT: crawlers only read https://pixilnoise.github.io/robots.txt (domain root).
+  A robots.txt inside /pixilnoiseweb/ is ignored, so it goes in the repository named
+  exactly "pixilnoise.github.io" (create it if it does not exist, with GitHub Pages on).
