@@ -941,3 +941,26 @@ PIXILNOISE PERSONAL SITE v88 AI TRAINING OPT-OUT
   IMPORTANT: crawlers only read https://pixilnoise.github.io/robots.txt (domain root).
   A robots.txt inside /pixilnoiseweb/ is ignored, so it goes in the repository named
   exactly "pixilnoise.github.io" (create it if it does not exist, with GitHub Pages on).
+
+
+PIXILNOISE PERSONAL SITE v89 OPEN CALL — CONDITIONS UPDATE
+==========================================================
+- Base: v88. Status stays COMING SOON (open only after the entry form is ready and
+  the terms have had their final review).
+Renderer (assets/js/opencall.js) — reusable additions
+- sections: page order list; numbering follows it. Extra sections come from `info`
+  (title, rows with planned / tentative marks, notes).
+- terms: groups { title, items }, items may have a sub-list (list: [...]);
+  termsMeta { version, updated } shown above the terms.
+- schedule items: time (e.g. '23:59 JST') and planned: true (予定 / PLANNED mark);
+  scheduleNote under the timeline. Hero deadline shows date + time.
+- value marks: 仮/TBC (tentative), 予定/PLANNED (planned), TBA (null).
+Settings (assets/opencall/2027-spring-m3.js)
+- Entries: unreleased original tracks (new or older unpublished). Not accepted: published
+  in full / sold / distributed / under review elsewhere. WIP partial previews OK.
+  Unselected tracks: no rights kept, free to use.
+- New sections: RELEASE & DISTRIBUTION, BENEFITS & CD PURCHASE, GENERATIVE AI.
+- Schedule: 9 dated items (2026.12.05 – 2027.05.02), planned ones marked.
+- Terms Ver.0.3 (draft), 2026-12-05: 21 items in 4 groups (entries / copyright & licence /
+  after selection / benefits, release & other). FAQ: 20 questions.
+- OGP description updated (unreleased originals, deadline, planned open date).
