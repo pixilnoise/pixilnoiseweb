@@ -292,3 +292,15 @@ html[data-theme="light"] .event-status.oc-event-status.is-results{border-color:#
   .oc-status i{animation:none}
   .oc-btn:hover,.oc-acc summary:hover,.oc-textlink:hover{transform:none}
 }
+
+/* v91 concept statement (ABOUT) */
+.oc-concept{max-width:900px}
+.oc-concept-label{font:700 11px/1 var(--oc-font);letter-spacing:.32em;color:var(--oc-accent);margin-bottom:22px}
+.oc-statement{max-width:24em;font:800 clamp(22px,2.6vw,34px)/1.6 var(--oc-font);letter-spacing:.01em;color:var(--oc-text)}
+.oc-concept-body{margin-top:32px}
+.oc-concept-body p{color:var(--oc-muted);font-weight:400}
+.oc-concept-body p:first-child{color:var(--oc-muted);font-weight:400}
+.oc-about-notes{margin-top:48px;padding-top:24px;border-top:1px solid var(--oc-line)}
+.oc-about-notes p{font-size:14px}
+.oc-about-notes p:first-child{font-weight:700}
+@media(max-width:700px){.oc-statement{font-size:21px}.oc-about-notes{margin-top:36px}}

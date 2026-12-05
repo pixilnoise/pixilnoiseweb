@@ -988,3 +988,14 @@ Content (assets/opencall/2027-spring-m3.js)
 - Audio specs (review / final), required form info (10 items), planned consent items (4).
 - FAQ: 4 new questions; similar ones merged.
 - Terms Ver.0.4 (draft), updated 2026-12-05.
+
+
+PIXILNOISE PERSONAL SITE v91 OPEN CALL CONCEPT
+==============================================
+- Base: v90.
+- ABOUT now opens with a CONCEPT block (settings: `concept`): a large statement
+  ("If this track were in a rhythm game, I'd want to play it") and two paragraphs
+  (imagine it as a featured track in a real or imaginary rhythm game; build a world of
+  its own for each track). The previous ABOUT lines follow below, shortened.
+- Required info: "楽曲コメント" is now "楽曲コメント（世界観・設定など）" (still optional).
+- No conditions or terms changed. Cache versions ?v=92.
