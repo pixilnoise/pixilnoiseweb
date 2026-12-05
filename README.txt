@@ -964,3 +964,27 @@ Settings (assets/opencall/2027-spring-m3.js)
 - Terms Ver.0.3 (draft), 2026-12-05: 21 items in 4 groups (entries / copyright & licence /
   after selection / benefits, release & other). FAQ: 20 questions.
 - OGP description updated (unreleased originals, deadline, planned open date).
+
+
+PIXILNOISE PERSONAL SITE v90 OPEN CALL — READABILITY + TERMS Ver.0.4
+=====================================================================
+- Base: v89. Status stays COMING SOON; the submit button stays disabled until
+  submitFormUrl is set and status is 'open'.
+Layout (assets/js/opencall.js + assets/css/opencall.css, both rewritten)
+- Order: hero / about / requirements / schedule / how to submit / release & benefits /
+  terms & copyright / FAQ. The separate GENERATIVE AI section is gone (AI rules now in
+  requirements and terms).
+- Hero: XERØ//POINT as the title, ØVERCORE sound team, 1st Compilation Album, 2027 SPRING M3,
+  a one-line lead, then STATUS / OPENS / DEADLINE side by side, Discord + submit buttons.
+- Requirements: six key conditions in large type, details as quiet rows (no boxed cards).
+- Terms: version + date, "read these before you enter" key terms always visible, full terms
+  in 9 accordion groups (37 items). FAQ: 17 questions in 3 accordion groups.
+- Fewer frames/labels, wider spacing, line length capped (~40–50 characters per line).
+- Removed: the duplicate COMING SOON notice bar under the hero.
+Content (assets/opencall/2027-spring-m3.js)
+- Added terms: samples & voice material, generative AI (allowed / not allowed lists,
+  follow product terms, ask on Discord when unsure, visual policy), collaborations,
+  Content ID, review criteria, handling during the call.
+- Audio specs (review / final), required form info (10 items), planned consent items (4).
+- FAQ: 4 new questions; similar ones merged.
+- Terms Ver.0.4 (draft), updated 2026-12-05.
