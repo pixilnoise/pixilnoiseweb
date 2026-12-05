@@ -150,7 +150,12 @@
   /* ---------- sections ---------- */
   const B = {
     about: (R, no) => `<section class="oc-section oc-about ${R}" id="about">${head('about', no)}
-  <div class="oc-prose">${(C.about || []).map(p => `<p>${T(p)}</p>`).join('')}</div>
+  ${C.concept ? `<div class="oc-concept">
+    <p class="oc-concept-label">${esc(C.concept.label || 'CONCEPT')}</p>
+    <p class="oc-statement">${T(C.concept.statement)}</p>
+    <div class="oc-prose oc-concept-body">${(C.concept.body || []).map(p => `<p>${T(p)}</p>`).join('')}</div>
+  </div>` : ''}
+  <div class="oc-prose oc-about-notes">${(C.about || []).map(p => `<p>${T(p)}</p>`).join('')}</div>
 </section>`,
 
     requirements: (R, no) => `<section class="oc-section ${R}" id="requirements">${head('requirements', no)}

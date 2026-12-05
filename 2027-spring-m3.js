@@ -69,14 +69,29 @@ window.PIXILNOISE_OPENCALL = {
   /* Page order. Built-in: about, requirements, schedule, submit, release, terms, faq */
   sections: ['about', 'requirements', 'schedule', 'submit', 'release', 'terms', 'faq'],
 
+  /* CONCEPT — what kind of track we are looking for (shown large at the top of ABOUT). */
+  concept: {
+    label: 'CONCEPT',
+    statement: {
+      ja: '「もしこの曲が音ゲーに収録されたら、ぜひ遊んでみたい」——そう思える楽曲を募集しています。',
+      en: '“If this track were in a rhythm game, I’d want to play it.” — that is the kind of track we are looking for.'
+    },
+    body: [
+      {
+        ja: '想定するのは、実在の音楽ゲームでも、まだどこにもない架空の音楽ゲームでも構いません。譜面が目に浮かぶような展開、思わず手が動くフレーズ、一度聴いたら選曲画面で探したくなる個性——あなたが思い描く「収録曲」を形にしてください。',
+        en: 'Imagine it in a real rhythm game or in one that does not exist yet. A build-up you can already see as a chart, phrases that make your hands move, a character that makes people look for it on the song-select screen — give shape to the “featured track” you have in mind.'
+      },
+      {
+        ja: 'そして、楽曲ごとにそれぞれの世界観を作り込んでください。曲名や楽曲コメントに込めた設定・ストーリー・情景まで含めて、一つの作品として楽しめる楽曲をお待ちしています。',
+        en: 'And build a world of its own for each track. Setting, story and scenery carried by the title and your track comment — we look forward to tracks that can be enjoyed as a complete work.'
+      }
+    ]
+  },
+
   about: [
     {
-      ja: 'pixilnoise主催 ØVERCORE sound teamによる、1st Compilation Album「XERØ//POINT」の楽曲公募です。',
-      en: 'This is the open call for “XERØ//POINT”, the 1st Compilation Album by ØVERCORE sound team, hosted by pixilnoise.'
-    },
-    {
-      ja: '音楽ゲームを彩るような、個性と創造性にあふれた楽曲を募集します。ジャンルの指定はありません。',
-      en: 'We are looking for tracks full of character and creativity — the kind that would light up a rhythm game. There is no genre restriction.'
+      ja: 'pixilnoise主催 ØVERCORE sound teamによる、1st Compilation Album「XERØ//POINT」の楽曲公募です。ジャンル・BPMの指定はありません。',
+      en: 'This is the open call for “XERØ//POINT”, the 1st Compilation Album by ØVERCORE sound team, hosted by pixilnoise. Any genre, any BPM.'
     },
     {
       ja: 'プロ・アマチュア、活動歴、国籍を問わず、さまざまなクリエイターの参加を歓迎します。',
@@ -145,7 +160,7 @@ window.PIXILNOISE_OPENCALL = {
     { label: { ja: '連絡先', en: 'Contact' } },
     { label: { ja: '合作メンバー情報', en: 'Collaborator details' }, conditional: true },
     { label: { ja: 'SNS・活動サイト', en: 'Social / website' }, optional: true },
-    { label: { ja: '楽曲コメント', en: 'Comment about the track' }, optional: true }
+    { label: { ja: '楽曲コメント（世界観・設定など）', en: 'Track comment (world, story, etc.)' }, optional: true }
   ],
   submitSpecs: [
     {
