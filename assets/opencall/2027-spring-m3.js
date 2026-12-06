@@ -50,6 +50,12 @@ window.PIXILNOISE_OPENCALL = {
       ja: '2027年春M3で頒布予定のコンピレーションアルバム「XERØ//POINT」の収録曲を募集します。対象は、音ゲー向けの未発表オリジナル楽曲（ジャンル・BPM不問）です。',
       en: 'We are looking for tracks for “XERØ//POINT”, a compilation album planned for release at M3 in spring 2027: unreleased original tracks for rhythm games, any genre, any BPM.'
     },
+    /* Album artwork shown in the hero (floating, tilted). Remove to show the disc graphic instead. */
+    jacket: {
+      src: 'assets/opencall/xero_point_jacket.webp',
+      width: 960, height: 960,
+      alt: { ja: 'XERØ//POINT アルバムジャケット', en: 'XERØ//POINT album artwork' }
+    },
     /* schedule keys shown as the two dates in the hero */
     startKey: 'open',
     deadlineKey: 'deadline'

@@ -304,3 +304,32 @@ html[data-theme="light"] .event-status.oc-event-status.is-results{border-color:#
 .oc-about-notes p{font-size:14px}
 .oc-about-notes p:first-child{font-weight:700}
 @media(max-width:700px){.oc-statement{font-size:21px}.oc-about-notes{margin-top:36px}}
+
+/* v93 album artwork in the hero: floating, tilted in 3D.
+   Only transform/opacity animate (GPU), and it pauses off screen (.is-paused). */
+.oc-hero-art.has-jacket{justify-content:center}
+.oc-jacket{position:relative;width:min(440px,100%);margin:0;perspective:1400px}
+.oc-jacket-float{animation:ocFloat 7.5s ease-in-out infinite}
+.oc-jacket-tilt{position:relative;transform:rotateY(17deg) rotateX(7deg) rotateZ(4deg);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.oc-jacket:hover .oc-jacket-tilt{transform:rotateY(9deg) rotateX(4deg) rotateZ(2deg)}
+.oc-jacket img{display:block;width:100%;height:auto;border:1px solid rgba(232,240,255,.22);
+  box-shadow:0 46px 90px -34px rgba(0,0,0,.85),0 0 70px -18px rgba(120,170,255,.45)}
+/* light sheen across the cover */
+.oc-jacket-tilt:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(245deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(168,207,255,.08) 100%)}
+.oc-jacket-shadow{position:absolute;left:12%;right:12%;bottom:-46px;height:30px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:none;animation:ocShadow 7.5s ease-in-out infinite}
+html[data-theme="light"] .oc-jacket-shadow{background:radial-gradient(closest-side,rgba(20,30,45,.28),transparent)}
+html[data-theme="light"] .oc-jacket img{box-shadow:0 46px 80px -36px rgba(20,30,45,.45),0 0 60px -20px rgba(47,91,140,.35)}
+.oc-jacket.is-paused .oc-jacket-float,.oc-jacket.is-paused .oc-jacket-shadow{animation-play-state:paused}
+@keyframes ocFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-18px,0) rotate(-.6deg)}}
+@keyframes ocShadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.86);opacity:.55}}
+@media(max-width:1100px){
+  .oc-hero-art.has-jacket{position:static;width:auto;opacity:1;order:-1;justify-content:flex-start;margin:0 0 18px;pointer-events:auto}
+  .oc-hero-art.has-jacket .oc-jacket{width:min(340px,72vw)}
+}
+@media(max-width:700px){
+  .oc-hero-art.has-jacket{right:auto;top:auto;width:auto;opacity:1;justify-content:center;margin-bottom:28px}
+  .oc-hero-art.has-jacket .oc-jacket{width:min(240px,62vw)}
+}
+@media(prefers-reduced-motion:reduce){.oc-jacket-float,.oc-jacket-shadow{animation:none}}

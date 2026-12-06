@@ -999,3 +999,18 @@ PIXILNOISE PERSONAL SITE v91 OPEN CALL CONCEPT
   its own for each track). The previous ABOUT lines follow below, shortened.
 - Required info: "楽曲コメント" is now "楽曲コメント（世界観・設定など）" (still optional).
 - No conditions or terms changed. Cache versions ?v=92.
+
+
+PIXILNOISE PERSONAL SITE v92 XERØ//POINT ARTWORK
+================================================
+- Base: v91.
+- EVENT: only the "XERØ//POINT — 2027 SPRING M3 OPEN CALL" card remains
+  (CURRENT PROJECT / NEW EVENT / RELEASE EVENT placeholders removed).
+- Open call hero: the disc graphic is replaced by the finished album artwork
+  (assets/opencall/xero_point_jacket.webp, 960px, from 1stXEROP.jpg). It floats gently and is
+  tilted in 3D with a light sheen and a soft shadow that breathes with it; it straightens a
+  little on hover. GPU-only animation, paused when off screen and for reduced motion.
+  Settings: hero.jacket in assets/opencall/2027-spring-m3.js (remove it to get the disc back).
+  Tablet / phone: the artwork sits above the title.
+- Cache versions ?v=93 / ?v=94.
+- v92.1: artwork tilt mirrored (now turned toward the text). opencall.css ?v=95.

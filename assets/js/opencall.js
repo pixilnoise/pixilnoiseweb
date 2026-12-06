@@ -122,6 +122,15 @@
   const rows = (list) => `<dl class="oc-rows">${list.map(r => `<div><dt>${T(r.label)}</dt><dd>${value(r.value, r.tentative, r.planned)}</dd></div>`).join('')}</dl>`;
   const notes = (list) => (list && list.length ? `<ul class="oc-notes">${list.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : '');
 
+  function heroJacket() {
+    const J = C.hero.jacket;
+    return `<figure class="oc-jacket">
+      <div class="oc-jacket-float"><div class="oc-jacket-tilt">
+        <img src="${esc(J.src)}" width="${J.width || 960}" height="${J.height || 960}" alt="${T(J.alt || C.hero.albumTitle)}" decoding="async" fetchpriority="high">
+      </div></div>
+      <span class="oc-jacket-shadow" aria-hidden="true"></span>
+    </figure>`;
+  }
   function heroVisual() {
     // A compilation disc (static SVG: a rotating SVG would repaint every frame).
     const cx = 250, cy = 250, P = (r, a) => [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)];
@@ -258,7 +267,7 @@
     ${sNote ? `<p class="oc-status-note">${T(sNote)}</p>` : ''}
     <a class="oc-textlink oc-down" href="#requirements">${T(UI.toReq)} ↓</a>
   </div>
-  <div class="oc-hero-art">${heroVisual()}</div>
+  <div class="oc-hero-art${C.hero.jacket ? ' has-jacket' : ''}">${C.hero.jacket ? heroJacket() : heroVisual()}</div>
 </section>
 ${sectionsHtml(R)}
 <section class="oc-cta ${R}">
@@ -296,7 +305,15 @@ ${sectionsHtml(R)}
       target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     }));
     if (C.pageTitle) document.title = t(C.pageTitle);
+    // the floating artwork only animates while it is on screen
+    const art = root.querySelector('.oc-jacket');
+    if (art && 'IntersectionObserver' in window) {
+      if (jacketIO) jacketIO.disconnect();
+      jacketIO = new IntersectionObserver(es => es.forEach(e => art.classList.toggle('is-paused', !e.isIntersecting)));
+      jacketIO.observe(art);
+    }
   }
+  let jacketIO = null;
 
   /* Accordion: the content fades / slides in with transform + opacity only
      (animating height would recalculate the page layout every frame). */
