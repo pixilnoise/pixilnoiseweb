@@ -1045,3 +1045,13 @@ PIXILNOISE PERSONAL SITE v94 XERØ//POINT TERMS 1.0
 - Entry form exists (Google Form, only inside Discord): "予定" removed from the consent items.
 - termsFinal: true, Ver.1.0（正式版）, updated 2026-12-07.
 - Cache version: settings ?v=95.
+
+
+PIXILNOISE PERSONAL SITE v95 REVIEW FEEDBACK
+============================================
+- Base: v94. Settings file only (+ cache version ?v=96). JA / EN both updated.
+- Term 32: results are sent individually; comments / feedback from the judges are planned for
+  selected tracks only; no individual feedback for tracks not selected.
+- Same change in the requirements (REVIEW row) and the FAQ (who reviews / how).
+- RELEASE & BENEFITS: new row "審査員によるコメント・講評 — 採用楽曲に提供 (予定)".
+- Terms Ver.1.1（正式版）, last updated 2026-12-07.
