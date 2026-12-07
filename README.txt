@@ -1014,3 +1014,20 @@ PIXILNOISE PERSONAL SITE v92 XERØ//POINT ARTWORK
   Tablet / phone: the artwork sits above the title.
 - Cache versions ?v=93 / ?v=94.
 - v92.1: artwork tilt mirrored (now turned toward the text). opencall.css ?v=95.
+
+
+PIXILNOISE PERSONAL SITE v93 XERØ//POINT SUBMISSIONS OPEN
+=========================================================
+- Base: v92.1. JA / EN both updated.
+- Status: COMING SOON -> NOW OPEN / 募集受付中 (green). Start date 2026.12.07 (no longer
+  "planned"); deadline unchanged (2027.02.14 23:59 JST). The "in preparation" note was removed.
+- Entries go through the official Discord server (settings: submitVia: 'discord').
+  Buttons: "Discordに参加して応募" (existing invite) + "応募方法を見る" (scrolls to HOW TO SUBMIT),
+  with the note `submitNote` under them in the hero, HOW TO SUBMIT and the bottom.
+  The entry form URL is NOT published on the website (it is only inside the server).
+- Requirements / steps / FAQ / key terms rewritten for Discord-only submission.
+- New terms groups: Discordサーバーへの参加, 未成年者の応募, 制作費用・収益・採用特典
+  (the old reward item was merged into it; the ¥1,000 CD price for selected artists is kept).
+  "特典・頒布・その他" is now "頒布・その他". Terms Ver.0.5 (draft), updated 2026-12-07.
+- OGP / meta description and noscript text updated for the open status.
+- Cache versions: settings / opencall.js ?v=94, opencall.css ?v=96.

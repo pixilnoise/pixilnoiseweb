@@ -14,12 +14,22 @@ window.PIXILNOISE_OPENCALL = {
 
   /* 'coming-soon' | 'open' | 'closed' | 'results'
      Check another state without publishing it: add ?preview=open to the page URL. */
-  status: 'coming-soon',
+  status: 'open',
 
   /* Discord invite URL. '' = Discord buttons disabled. */
   discordInvite: 'https://discord.gg/v8c6NS2HtG',
 
-  /* Entry form URL. The submit button is active only when status is 'open' AND this is set. */
+  /* 'discord' = entries go through the official Discord server. The entry form is published
+     ONLY inside the server: do not put its URL on this website.
+     Buttons: "Discordに参加して応募" + "応募方法を見る" (scrolls to HOW TO SUBMIT). */
+  submitVia: 'discord',
+  /* Shown under the entry buttons (hero, HOW TO SUBMIT, bottom) while entries are accepted. */
+  submitNote: {
+    ja: '楽曲の応募には公式Discordサーバーへの参加が必要です。応募フォームはサーバー内にて公開しております。',
+    en: 'Joining our official Discord server is required to submit your track. The submission form is available within the server.'
+  },
+
+  /* Entry form URL — only used when submitVia is not 'discord'. Keep it empty. */
   submitFormUrl: '',
 
   /* false = terms shown as DRAFT. Set true after the final review (and update termsMeta). */
@@ -61,12 +71,8 @@ window.PIXILNOISE_OPENCALL = {
     deadlineKey: 'deadline'
   },
 
+  /* Extra line under the hero buttons per status (null / missing = none). */
   statusNotes: {
-    'coming-soon': {
-      ja: '募集準備中です。応募フォームの完成と規約の最終確認後に、正式に募集を開始します。',
-      en: 'In preparation. Submissions open officially once the entry form is ready and the terms have had their final review.'
-    },
-    open: { ja: '楽曲を募集中です。', en: 'Submissions are open.' },
     closed: { ja: '応募の受付は終了しました。ご応募ありがとうございました。', en: 'Submissions are closed. Thank you for your entries.' },
     results: { ja: '選考結果を通知しました。', en: 'The results have been sent.' }
   },
@@ -121,20 +127,21 @@ window.PIXILNOISE_OPENCALL = {
     { label: { ja: '募集テーマ', en: 'THEME' }, value: { ja: '音ゲー向けの楽曲', en: 'Tracks for rhythm games' } },
     { label: { ja: '応募楽曲', en: 'TRACK' }, value: { ja: '未発表のオリジナル楽曲。書き下ろしに限らず、過去に制作した未公開楽曲も応募できます。ボーカル入り可。', en: 'Unreleased original tracks — newly written or older unpublished work. Vocals OK.' } },
     { label: { ja: '応募できない楽曲', en: 'NOT ACCEPTED' }, value: { ja: 'フル尺が公開済みの楽曲、販売・配信済みの楽曲、他の公募で審査中の楽曲', en: 'Tracks already published in full, already sold or distributed, or under review in another open call' } },
-    { label: { ja: '応募資格', en: 'ELIGIBILITY' }, value: { ja: 'プロ・アマ・国籍不問', en: 'Pro or amateur, any nationality' } },
+    { label: { ja: '応募資格', en: 'ELIGIBILITY' }, value: { ja: 'プロ・アマ・国籍不問（未成年の方は法定代理人の同意が必要）', en: 'Pro or amateur, any nationality (minors need the consent of a parent or legal guardian)' } },
     { label: { ja: '応募可能曲数', en: 'ENTRIES' }, value: { ja: '1人1曲（合作は別名義として扱います）', en: '1 track per person (a collaboration counts as a separate artist name)' } },
     { label: { ja: '合作楽曲', en: 'COLLABORATIONS' }, value: { ja: 'すべての制作者および必要な権利者の同意が必要です', en: 'All creators and rights holders involved must agree' } },
     { label: { ja: 'サンプル・声ネタ等', en: 'SAMPLES / VOICE' }, value: { ja: '商用利用および本アルバムでの頒布・販売・配信・宣伝が認められた素材のみ使用可。アニメ・ゲーム等から無断で抽出した素材は禁止です。', en: 'Only material licensed for commercial use and for distributing, selling, streaming and promoting this album. Material ripped from anime, games, etc. without permission is not allowed.' } },
     { label: { ja: '生成AI', en: 'GENERATIVE AI' }, value: { ja: '楽曲・音楽素材の生成は禁止。歌声合成ソフトや、ミックス・マスタリング等の制作補助ツールは使用できます（詳細は提出規約）。', en: 'Generating music or musical material is not allowed. Singing synthesizers and mixing / mastering assistants may be used (details in the terms).' } },
     { label: { ja: '審査用音源', en: 'AUDIO FOR REVIEW' }, value: { ja: 'WAV／44.1kHz以上／16bit以上（24bit推奨）', en: 'WAV / 44.1 kHz or higher / 16-bit or higher (24-bit recommended)' } },
     { label: { ja: '採用曲数', en: 'SELECTIONS' }, value: { ja: '応募状況および審査結果に応じて決定', en: 'Decided by the number of entries and the review' } },
-    { label: { ja: '採用報酬', en: 'REWARD' }, value: { ja: '金銭報酬・売上分配なし（採用者限定価格1,000円でCDを購入可・任意）', en: 'No payment or revenue share (selected artists may buy the CD for ¥1,000, optional)' } },
-    { label: { ja: '応募方法', en: 'HOW TO ENTER' }, value: { ja: '応募フォームから提出（フォームは準備中）', en: 'Via the entry form (in preparation)' } }
+    { label: { ja: '費用・報酬', en: 'COSTS & REWARD' }, value: { ja: '制作・CD製造・宣伝・頒布・配信等の費用は原則運営側が負担（参加者の費用負担なし）。アルバムの収益は運営側に帰属し、金銭報酬・収益分配はなし（採用者限定価格1,000円でCDを購入可・任意）', en: 'The organizers generally cover production, CD manufacturing, promotion, distribution and release costs (no cost to participants). Album revenue is retained by the organizers; no payment or revenue share (selected artists may buy the CD for ¥1,000, optional)' } },
+    { label: { ja: '応募方法', en: 'HOW TO ENTER' }, value: { ja: '公式Discordサーバーに参加し、サーバー内で公開している応募フォームから提出', en: 'Join the official Discord server and submit through the entry form available within the server' } },
+    { label: { ja: 'Discordサーバー', en: 'DISCORD SERVER' }, value: { ja: '参加必須。審査結果の通知まで参加が必要です（採用者は企画終了および必要な手続きの完了まで）', en: 'Required. Stay in the server until the results are announced (selected artists: until the project and all necessary procedures are complete)' } }
   ],
 
   schedule: [
     { key: 'announce', label: { ja: '企画先行告知', en: 'PROJECT ANNOUNCEMENT' }, date: '2026-12-05' },
-    { key: 'open', label: { ja: '正式公募開始', en: 'SUBMISSIONS OPEN' }, date: '2026-12-14', planned: true },
+    { key: 'open', label: { ja: '正式公募開始', en: 'SUBMISSIONS OPEN' }, date: '2026-12-07' },
     { key: 'deadline', label: { ja: '応募締切', en: 'ENTRY DEADLINE' }, date: '2027-02-14', time: '23:59 JST' },
     { key: 'review', label: { ja: '採否通知（個別）', en: 'RESULTS (INDIVIDUAL)' }, date: '2027-02-21', planned: true },
     { key: 'final', label: { ja: '最終音源提出締切', en: 'FINAL MASTER DUE' }, date: '2027-03-01' },
@@ -150,11 +157,11 @@ window.PIXILNOISE_OPENCALL = {
 
   /* HOW TO SUBMIT */
   steps: [
-    { ja: '募集要項と提出規約を確認', en: 'Read the requirements and the terms' },
-    { ja: 'Discordサーバーに参加（質問・最新情報はこちら）', en: 'Join the Discord server (questions and news)' },
+    { ja: '募集要項と提出規約を確認（未成年の方は法定代理人の同意が必要）', en: 'Read the requirements and the terms (minors need the consent of a parent or legal guardian)' },
+    { ja: '公式Discordサーバーに参加（応募に必須・質問や最新情報もこちら）', en: 'Join the official Discord server (required to enter; questions and news too)' },
     { ja: '楽曲を用意（書き下ろし・過去の未公開曲のどちらも可）', en: 'Prepare your track (newly written or older unpublished work)' },
-    { ja: '応募フォームから提出（同意項目への同意が必要）', en: 'Submit through the entry form (the consent items must be accepted)' },
-    { ja: '採否の通知を待つ（2027年2月21日予定・個別に通知）', en: 'Wait for the result (21 Feb 2027, planned; sent individually)' }
+    { ja: 'サーバー内で公開している応募フォームから提出（同意項目への同意が必要）', en: 'Submit through the entry form available within the server (the consent items must be accepted)' },
+    { ja: '採否の通知を待つ（2027年2月21日予定・個別に通知）。通知まではサーバーから退出しないでください', en: 'Wait for the result (21 Feb 2027, planned; sent individually). Please stay in the server until then' }
   ],
   submitInfo: [
     { label: { ja: 'アーティスト名義', en: 'Artist name' } },
@@ -226,7 +233,8 @@ window.PIXILNOISE_OPENCALL = {
       {
         title: { ja: '採用特典・CD購入', en: 'BENEFITS & CD' },
         rows: [
-          { label: { ja: '金銭報酬・売上分配', en: 'PAYMENT / REVENUE SHARE' }, value: { ja: 'なし', en: 'None' } },
+          { label: { ja: '制作費用', en: 'PRODUCTION COSTS' }, value: { ja: '原則として運営側が負担（参加者の費用負担なし）', en: 'Generally covered by the organizers (no cost to participants)' } },
+          { label: { ja: '金銭報酬・収益分配', en: 'PAYMENT / REVENUE SHARE' }, value: { ja: 'なし（アルバムの収益は運営側に帰属）', en: 'None (album revenue is retained by the organizers)' } },
           { label: { ja: '採用者限定価格', en: 'PRICE FOR SELECTED ARTISTS' }, value: { ja: '1,000円（購入は任意）', en: '¥1,000 (optional)' } },
           { label: { ja: '通常頒布価格', en: 'REGULAR PRICE' }, value: { ja: '1,500〜2,000円', en: '¥1,500–2,000' }, planned: true },
           { label: { ja: '受け取り', en: 'PICK-UP' }, value: { ja: 'M3会場での直接受取も可能', en: 'Can be picked up in person at M3' } },
@@ -242,11 +250,13 @@ window.PIXILNOISE_OPENCALL = {
 
   /* TERMS. keyTerms are always visible; groups open as accordions. */
   termsMeta: {
-    version: { ja: 'Ver.0.4（草案）', en: 'Ver. 0.4 (draft)' },
-    updated: '2026-12-05'
+    version: { ja: 'Ver.0.5（草案）', en: 'Ver. 0.5 (draft)' },
+    updated: '2026-12-07'
   },
   keyTerms: [
-    { ja: '金銭報酬・売上分配はありません（採用者は限定価格1,000円でCDを購入可・任意）。', en: 'There is no payment or revenue share (selected artists may buy the CD for ¥1,000, optional).' },
+    { ja: '応募には公式Discordサーバーへの参加が必須です（応募フォームはサーバー内で公開）。審査結果の通知まではサーバーに参加したままにしてください。', en: 'Joining the official Discord server is required to enter (the entry form is available within the server). Stay in the server until the results are announced.' },
+    { ja: '制作・頒布等の費用は原則として運営側が負担し、参加者の費用負担はありません。アルバムの収益は運営側に帰属し、金銭報酬・収益分配はありません（採用者は限定価格1,000円でCDを購入可・任意）。', en: 'The organizers generally cover production and release costs; participants pay nothing. Album revenue is retained by the organizers; there is no payment or revenue share (selected artists may buy the CD for ¥1,000, optional).' },
+    { ja: '未成年の方は、すべての応募条件について法定代理人の同意を得たうえでご応募ください。', en: 'Minors must obtain the consent of a parent or legal guardian regarding all terms before entering.' },
     { ja: '著作権・原盤権は正当な権利者に帰属し、主催者へは譲渡されません。', en: 'Copyright and master rights stay with their rightful holders; nothing is transferred to the host.' },
     { ja: '採用楽曲は非独占的な利用許諾となります（期限なし・全世界・本アルバムに関連する活動に限定）。', en: 'Selected tracks are licensed non-exclusively (no time limit, worldwide, only for activities related to this album).' },
     { ja: '生成AIによる楽曲・音楽素材の生成は禁止です。', en: 'Music or musical material generated by AI is not allowed.' },
@@ -262,6 +272,33 @@ window.PIXILNOISE_OPENCALL = {
         { ja: '既にフル尺が公開されている楽曲、販売・配信済みの楽曲、および他の公募で現在審査中の楽曲は応募できない。', en: 'Tracks already published in full, already sold or distributed, or currently under review in another open call cannot be entered.' },
         { ja: '第三者の著作権その他の権利を侵害していないこと。', en: 'Entries must not infringe the copyright or any other rights of third parties.' },
         { ja: '合作楽曲を応募する場合は、すべての制作者および必要な権利者から、応募・収録・販売・配信および本規約への同意を得ていること。', en: 'For a collaboration, all creators and other necessary rights holders must have agreed to the entry, inclusion, sale, distribution and these terms.' }
+      ]
+    },
+    {
+      title: { ja: 'Discordサーバーへの参加', en: 'JOINING THE DISCORD SERVER' },
+      items: [
+        { ja: '応募後のご連絡、審査結果の通知、採用楽曲の調整および各種確認を円滑に行うため、本企画への応募には公式Discordサーバーへの参加が必須となります。', en: 'Joining our official Discord server is required to participate in this project. Discord will be used for submission-related communication, selection results, track adjustments, and other necessary confirmations.' },
+        { ja: '応募フォームは公式Discordサーバー内にて公開しております。', en: 'The submission form is available within the official Discord server.' },
+        { ja: '応募者は、審査結果の通知までサーバーに参加していただく必要があります。', en: 'Applicants must remain in the server until the selection results are announced.' },
+        { ja: '採用された方は、企画終了および必要な手続きが完了するまでサーバーから退出しないようお願いいたします。', en: 'Selected artists must remain in the server until the project and all necessary procedures have been completed.' }
+      ]
+    },
+    {
+      title: { ja: '未成年者の応募', en: 'APPLICANTS WHO ARE MINORS' },
+      items: [
+        { ja: '未成年の方が本企画に応募する場合は、募集要項および提出規約のすべての内容をご確認いただいたうえで、親権者、未成年後見人その他の法定代理人の同意を得る必要があります。', en: 'Applicants who are minors under the laws applicable to them must obtain consent from their parent or legal guardian before submitting a track, after reviewing all submission guidelines and terms.' },
+        {
+          ja: '特に、以下の事項について十分にご確認いただくようお願いいたします。', en: 'In particular, please ensure that your parent or legal guardian understands and agrees to the following:',
+          list: [
+            { ja: '楽曲の収録に伴う利用許諾', en: 'Permission to use the submitted track as part of the album' },
+            { ja: 'アルバムの制作・販売・配信', en: 'Album production, sales, and distribution' },
+            { ja: '制作費用の負担および収益の取り扱い', en: 'Production costs and revenue arrangements' },
+            { ja: '参加者への報酬および収益分配がないこと', en: 'The absence of compensation and revenue sharing for participants' },
+            { ja: '採用後の楽曲公開および利用に関する条件', en: 'Conditions regarding the release and use of selected tracks' }
+          ]
+        },
+        { ja: '未成年の方は、上記の事項を含むすべての応募条件について法定代理人の同意を得たうえでご応募ください。', en: 'Minor applicants must obtain consent from their parent or legal guardian regarding all applicable terms before submitting their tracks.' },
+        { ja: '必要に応じて、運営側から同意の確認をお願いする場合がございます。', en: 'The organizers may request confirmation of such consent when necessary.' }
       ]
     },
     {
@@ -348,6 +385,17 @@ window.PIXILNOISE_OPENCALL = {
       ]
     },
     {
+      title: { ja: '制作費用・収益・採用特典', en: 'COSTS, REVENUE & BENEFITS' },
+      items: [
+        { ja: '本企画では、アルバムの制作、CD製造、デザイン、宣伝、頒布および配信等に必要となる運営費用を、原則として運営側が負担いたします。', en: 'The organizers will generally cover all operational expenses associated with the album, including production, CD manufacturing, design, promotion, distribution, and digital releases.' },
+        { ja: '応募および楽曲の収録に際して、参加者にこれらの費用をご負担いただくことはございません。', en: 'Participants will not be required to contribute to these expenses as a condition of submitting or having their tracks included in the album.' },
+        { ja: 'その代わり、本アルバムの物理販売、ダウンロード販売、ストリーミング配信等によって得られる収益は、すべて運営側に帰属するものとし、参加者への収益分配および楽曲採用に伴う報酬のお支払いはございません。', en: 'In return, all revenue generated directly from this album, including physical sales, digital downloads, and streaming, will be retained by the organizers. No revenue sharing or compensation for selected tracks will be provided to participating artists.' },
+        { ja: 'なお、楽曲そのものの著作権および原盤権を運営側へ譲渡するものではありません。', en: 'Copyright and master recording rights will remain with their respective rights holders and will not be transferred to the organizers.' },
+        { ja: '本アルバムとは別に、参加者自身が行う楽曲の公開・販売等によって得られる収益については、既存の公開条件および利用規約に従うものとし、運営側への分配は必要ありません。', en: 'Revenue generated through an artist’s independent release or sale of their track outside this album will not be subject to revenue sharing with the organizers, provided that such activities comply with the existing release conditions and terms.' },
+        { ja: '採用者は採用者限定価格（1,000円）でCDを購入できる（購入は任意）。具体的な購入方法・送料は後日案内する。', en: 'Selected artists may buy the CD at the special price of ¥1,000 (optional). How to buy and shipping fees will be announced later.' }
+      ]
+    },
+    {
       title: { ja: '音源の提出・マスタリング', en: 'AUDIO & MASTERING' },
       items: [
         { ja: '審査用音源および採用後の最終音源は、「応募方法」に記載の仕様で提出する。', en: 'Audio for review and the final audio are submitted in the formats listed under “How to submit”.' },
@@ -363,9 +411,8 @@ window.PIXILNOISE_OPENCALL = {
       ]
     },
     {
-      title: { ja: '特典・頒布・その他', en: 'BENEFITS, RELEASE & OTHER' },
+      title: { ja: '頒布・その他', en: 'RELEASE & OTHER' },
       items: [
-        { ja: '採用者への金銭報酬および売上分配はない。採用者は採用者限定価格（1,000円）でCDを購入できる（購入は任意）。具体的な購入方法・送料は後日案内する。', en: 'There is no payment or revenue share for selected artists. Selected artists may buy the CD at the special price of ¥1,000 (optional). How to buy and shipping fees will be announced later.' },
         { ja: 'M3への出展が実現しなかった場合も、オンラインでのリリースを予定する。その場合、リリース日および個人公開解禁日を改めて案内する。', en: 'If we cannot exhibit at M3, an online release is still planned; the release date and the date artists may publish their tracks will be announced again.' },
         { ja: '応募者の情報は、公募の運営およびアルバム制作に必要な範囲で取り扱う。', en: 'Entrant information is handled only as far as needed to run the open call and produce the album.' }
       ]
@@ -378,7 +425,9 @@ window.PIXILNOISE_OPENCALL = {
       title: { ja: '応募について', en: 'ENTERING' },
       items: [
         { q: { ja: '誰でも応募できますか？（初心者・海外から）', en: 'Can anyone enter? (beginners, from abroad)' },
-          a: { ja: 'プロ・アマ・国籍を問わず応募できます。ただし、採用にあたっては一定のクオリティを運営側で判断します。', en: 'Yes — pro or amateur, any nationality. Selection, however, is based on a level of quality judged by the organizers.' } },
+          a: { ja: 'プロ・アマ・国籍を問わず応募できます。ただし、採用にあたっては一定のクオリティを運営側で判断します。応募には公式Discordサーバーへの参加が必要です。', en: 'Yes — pro or amateur, any nationality. Selection, however, is based on a level of quality judged by the organizers. Joining the official Discord server is required to enter.' } },
+        { q: { ja: '未成年でも応募できますか？', en: 'Can minors enter?' },
+          a: { ja: 'はい。ただし、募集要項と提出規約のすべてを確認したうえで、親権者などの法定代理人の同意を得てからご応募ください。特に、楽曲の利用許諾、アルバムの制作・販売・配信、制作費用と収益の取り扱い、報酬・収益分配がないこと、採用後の公開条件について確認をお願いします。必要に応じて、運営から同意の確認をお願いする場合があります。', en: 'Yes, but please review all the requirements and terms and get the consent of a parent or legal guardian before entering — especially regarding the licence for your track, the album’s production, sales and distribution, costs and revenue, the absence of payment or revenue share, and the conditions for publishing after selection. The organizers may ask to confirm this consent when necessary.' } },
         { q: { ja: 'ジャンルやBPM、ボーカル入りに制限はありますか？', en: 'Any limits on genre, BPM or vocals?' },
           a: { ja: 'ジャンル・BPMの指定はなく、ボーカル入りの楽曲も応募できます。音ゲー向けの楽曲を募集しています。', en: 'No genre or BPM restriction, and tracks with vocals are welcome. We are looking for tracks suited to rhythm games.' } },
         { q: { ja: '過去に作った曲や、他の公募に出した曲でも応募できますか？', en: 'Can I enter an older track, or one from another open call?' },
@@ -390,7 +439,9 @@ window.PIXILNOISE_OPENCALL = {
         { q: { ja: '何曲採用されますか？審査基準は？', en: 'How many tracks are selected, and how?' },
           a: { ja: '採用曲数は応募状況と審査結果に応じて決定します。完成度、独創性、音楽ゲームとの親和性、アルバム全体との相性などを総合的に判断します。採否は個別に通知し、原則として審査講評は行いません。', en: 'It depends on the entries and the review. We judge finish, originality, fit with rhythm games and fit with the album as a whole. Results are sent individually; as a rule there is no feedback.' } },
         { q: { ja: '楽曲の提出先はどこですか？', en: 'Where do I submit my track?' },
-          a: { ja: '応募フォームから提出していただきます。フォームは準備中で、URLは準備ができ次第このページでお知らせします。', en: 'Through the entry form. The form is in preparation; its URL will be posted on this page once ready.' } }
+          a: { ja: '公式Discordサーバー内で公開している応募フォームから提出していただきます。応募フォームはサーバー内でのみ公開しており、このWebサイトには掲載していません。まずはDiscordサーバーにご参加ください。', en: 'Through the entry form available within the official Discord server. The form is published only inside the server, not on this website — please join the Discord server first.' } },
+        { q: { ja: 'Discordに参加しないと応募できませんか？', en: 'Do I have to join Discord to enter?' },
+          a: { ja: 'はい。応募後のご連絡、審査結果の通知、採用楽曲の調整や各種確認をDiscordで行うため、公式Discordサーバーへの参加が必須です。審査結果の通知まではサーバーに参加したままにしてください。採用された方は、企画終了および必要な手続きが完了するまで退出しないようお願いします。', en: 'Yes. Communication after entering, selection results, track adjustments and other confirmations happen on Discord, so joining the official server is required. Please stay in the server until the results are announced; selected artists should stay until the project and all necessary procedures are complete.' } }
       ]
     },
     {
@@ -412,9 +463,9 @@ window.PIXILNOISE_OPENCALL = {
         { q: { ja: '著作権はどうなりますか？他の作品に提供できますか？', en: 'What about copyright? Can I give the track to other works?' },
           a: { ja: '著作権・原盤権は制作者などの正当な権利者に残り、主催者へは譲渡されません。採用楽曲は、アルバムに関連する活動のための非独占的な利用許諾をいただきます。アルバムの利用許諾を妨げない範囲で他の作品や音ゲーにも提供できますが、公開・販売・配信は個人公開解禁日以降となります。', en: 'Copyright and master rights stay with the rightful holders, such as the creator; nothing is transferred to the host. We ask for a non-exclusive licence for album-related activities. You may provide the track to other works or rhythm games as long as it does not interfere with that licence, but public release, sale or distribution can start only from the date artists may publish their track.' } },
         { q: { ja: '採用・不採用のあと、自分の曲を公開できますか？', en: 'Can I publish my track after the result?' },
-          a: { ja: '採用曲は、アルバムの初回正式リリース日の1週間後から公開・販売・配信できます（予定どおりM3で頒布した場合は2027年5月2日）。不採用の曲は自由に公開・利用できます。', en: 'Selected tracks: from one week after the album’s first official release (2 May 2027 if released at M3 as planned). Tracks not selected: freely, straight away.' } },
-        { q: { ja: '採用報酬はありますか？', en: 'Is there a reward?' },
-          a: { ja: '金銭報酬・売上分配はありません。採用者は限定価格1,000円でCDを購入できます（購入は任意です）。', en: 'There is no payment or revenue share. Selected artists can buy the CD for ¥1,000 (optional).' } },
+          a: { ja: '採用曲は、アルバムの初回正式リリース日の1週間後から公開・販売・配信できます（予定どおりM3で頒布した場合は2027年5月2日）。ご自身で公開・販売して得た収益を運営へ分配する必要はありません。不採用の曲は自由に公開・利用できます。', en: 'Selected tracks: from one week after the album’s first official release (2 May 2027 if released at M3 as planned); revenue from your own release or sale is not shared with the organizers. Tracks not selected: freely, straight away.' } },
+        { q: { ja: '費用の負担や採用報酬はありますか？', en: 'Do I pay anything? Is there a reward?' },
+          a: { ja: 'アルバムの制作、CD製造、デザイン、宣伝、頒布、配信などの費用は原則として運営側が負担し、参加者の費用負担はありません。その代わり、アルバムの収益はすべて運営側に帰属し、金銭報酬・収益分配はありません。採用者は限定価格1,000円でCDを購入できます（購入は任意です）。', en: 'The organizers generally cover production, CD manufacturing, design, promotion, distribution and release costs, so participants pay nothing. In return, all album revenue is retained by the organizers and there is no payment or revenue share. Selected artists can buy the CD for ¥1,000 (optional).' } },
         { q: { ja: 'CDは海外からでも買えますか？', en: 'Can I buy the CD from abroad?' },
           a: { ja: 'BOOTHに対応する海外転送サービス等を利用できるようにする予定です。送料・転送手数料・関税等は購入者負担となります。具体的な方法はリリース前にご案内します。', en: 'We plan to make it possible through forwarding services that support BOOTH. Shipping, forwarding fees and customs duties are paid by the buyer. Details will be announced before the release.' } },
         { q: { ja: '採用後に辞退できますか？', en: 'Can I withdraw after being selected?' },

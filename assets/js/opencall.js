@@ -1,10 +1,12 @@
-/* opencall.js (v90) — renders an open-call page from window.PIXILNOISE_OPENCALL
+/* opencall.js (v93) — renders an open-call page from window.PIXILNOISE_OPENCALL
    (settings file: assets/opencall/<id>.js). Reusable for future open calls.
 
    - Page: <main id="opencall"> is filled in.
    - Other pages (e.g. EVENT): [data-opencall-status] gets the current status label.
    - Follows the site's JA / EN switch (pixilnoise:languagechange) and re-renders.
-   - ?preview=open|closed|results|coming-soon shows another status (PREVIEW mark). */
+   - ?preview=open|closed|results|coming-soon shows another status (PREVIEW mark).
+   - submitVia: 'discord' -> entries go through the Discord server: the buttons become
+     "Join Discord to submit" + "How to submit" (scrolls to #submit) and no form link is shown. */
 (() => {
   'use strict';
   const C = window.PIXILNOISE_OPENCALL;
@@ -12,7 +14,7 @@
 
   const STATUS = {
     'coming-soon': { code: 'COMING SOON', ja: '募集準備中', en: 'IN PREPARATION' },
-    open: { code: 'OPEN', ja: '募集中', en: 'NOW ACCEPTING' },
+    open: { code: 'NOW OPEN', ja: '募集受付中', en: 'ACCEPTING ENTRIES' },
     closed: { code: 'CLOSED', ja: '受付終了', en: 'SUBMISSIONS CLOSED' },
     results: { code: 'RESULTS', ja: '結果通知済み', en: 'RESULTS SENT' }
   };
@@ -21,7 +23,9 @@
     start: { ja: '募集開始', en: 'OPENS' },
     deadline: { ja: '応募締切', en: 'DEADLINE' },
     discord: { ja: 'Discordに参加', en: 'JOIN DISCORD' },
+    discordSubmit: { ja: 'Discordに参加して応募', en: 'JOIN DISCORD TO SUBMIT' },
     discordOff: { ja: 'Discord 準備中', en: 'DISCORD COMING SOON' },
+    howTo: { ja: '応募方法を見る', en: 'HOW TO SUBMIT' },
     form: { ja: '楽曲を応募する', en: 'SUBMIT YOUR TRACK' },
     formSoon: { ja: '応募フォーム準備中', en: 'ENTRY FORM COMING SOON' },
     formClosed: { ja: '応募受付は終了しました', en: 'ENTRIES CLOSED' },
@@ -37,7 +41,7 @@
     conditional: { ja: '該当者のみ', en: 'IF APPLICABLE' },
     submitInfo: { ja: '提出時に必要な情報', en: 'What you will need' },
     specs: { ja: '音源の提出仕様', en: 'Audio specifications' },
-    draft: { ja: '草案です。正式な募集開始までに内容が変更・追加される場合があります。', en: 'Draft. These terms may change or be added to before submissions officially open.' },
+    draft: { ja: '草案です。今後、内容が変更・追加される場合があります。', en: 'Draft. These terms may still change or be added to.' },
     keyTerms: { ja: '応募前に必ず確認してほしい条件', en: 'Read these before you enter' },
     allTerms: { ja: '規約の全文（項目ごとに開閉できます）', en: 'Full terms (open each section)' },
     items: { ja: '項目', en: 'items' },
@@ -70,7 +74,10 @@
   })();
   const status = preview || (STATUS[C.status] ? C.status : 'coming-soon');
   const invite = /^https:\/\/(discord\.gg|discord\.com\/invite)\/\S+$/i.test(C.discordInvite || '') ? C.discordInvite : '';
-  const formUrl = /^https:\/\/\S+$/i.test(C.submitFormUrl || '') ? C.submitFormUrl : '';
+  const viaDiscord = C.submitVia === 'discord';
+  // with submitVia 'discord' the form lives only inside the Discord server: never link it here
+  const formUrl = !viaDiscord && /^https:\/\/\S+$/i.test(C.submitFormUrl || '') ? C.submitFormUrl : '';
+  const accepting = status === 'open';
 
   function fmtDate(d) {
     if (d == null || d === '') return null;
@@ -96,10 +103,12 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-2.9-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
   }
   function discordBtn(cls = '') {
-    if (invite) return `<a class="oc-btn oc-btn-discord ${cls}" href="${esc(invite)}" target="_blank" rel="noopener noreferrer">${discordIcon()}<span>${T(UI.discord)}</span><em aria-hidden="true">↗</em></a>`;
+    const label = viaDiscord && accepting ? UI.discordSubmit : UI.discord;
+    if (invite) return `<a class="oc-btn oc-btn-discord ${cls}" href="${esc(invite)}" target="_blank" rel="noopener noreferrer">${discordIcon()}<span>${T(label)}</span><em aria-hidden="true">↗</em></a>`;
     return `<span class="oc-btn oc-btn-discord is-disabled ${cls}" role="link" aria-disabled="true">${discordIcon()}<span>${T(UI.discordOff)}</span></span>`;
   }
   function formBtn(cls = '') {
+    if (viaDiscord && accepting) return `<a class="oc-btn oc-btn-howto ${cls}" href="#submit"><span>${T(UI.howTo)}</span><em aria-hidden="true">↓</em></a>`;
     const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3.2v6h-3.6V8H7l5-5zM5 16h2v3h10v-3h2v5H5v-5z"/></svg>';
     if (formUrl && status === 'open') return `<a class="oc-btn oc-btn-form ${cls}" href="${esc(formUrl)}" target="_blank" rel="noopener noreferrer">${icon}<span>${T(UI.form)}</span><em aria-hidden="true">↗</em></a>`;
     const label = status === 'closed' || status === 'results' ? UI.formClosed : UI.formSoon;
@@ -112,6 +121,8 @@
     if (C.share && C.share.hashtags && C.share.hashtags.length) u.searchParams.set('hashtags', C.share.hashtags.join(','));
     return u.toString();
   }
+  // the note under the buttons (e.g. "Joining Discord is required…"), only while entries are accepted
+  const submitNote = () => (C.submitNote && accepting ? `<p class="oc-submit-note">${T(C.submitNote)}</p>` : '');
   const shareLinks = () => `<a class="oc-textlink" href="${esc(shareHref())}" target="_blank" rel="noopener noreferrer">𝕏 ${T(UI.share)}</a><button class="oc-textlink" type="button" data-oc-copy>${T(UI.copy)}</button>`;
   function head(key, no) {
     const s = UI.sections[key] || {};
@@ -192,7 +203,8 @@
   <div class="oc-specs">${(C.submitSpecs || []).map(sp => `<div><h4>${T(sp.title)}</h4><ul>${sp.items.map(x => `<li>${T(x)}</li>`).join('')}</ul></div>`).join('')}</div>
   ${C.submitSpecsNote ? `<p class="oc-small">${T(C.submitSpecsNote)}</p>` : ''}
   ${C.consent ? `<h3 class="oc-sub-h">${T(C.consent.title)}${C.consent.planned ? plannedTag() : ''}</h3><ul class="oc-consent">${C.consent.items.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : ''}
-  <div class="oc-actions">${formBtn('oc-btn-primary')}${discordBtn()}</div>
+  <div class="oc-actions">${viaDiscord ? discordBtn('oc-btn-primary') : formBtn('oc-btn-primary') + discordBtn()}</div>
+  ${submitNote()}
 </section>`,
 
     release: (R, no) => {
@@ -264,6 +276,7 @@
       <div class="is-deadline"><dt>${T(UI.deadline)}</dt><dd>${dateCell(dl)}</dd></div>
     </dl>
     <div class="oc-actions">${resultsLink}${discordBtn('oc-btn-primary')}${formBtn()}</div>
+    ${submitNote()}
     ${sNote ? `<p class="oc-status-note">${T(sNote)}</p>` : ''}
     <a class="oc-textlink oc-down" href="#requirements">${T(UI.toReq)} ↓</a>
   </div>
@@ -279,6 +292,7 @@ ${sectionsHtml(R)}
   </div>
   <div class="oc-cta-side">
     <div class="oc-actions">${discordBtn('oc-btn-primary')}${formBtn()}</div>
+    ${submitNote()}
     <p class="oc-links">${shareLinks()}<a class="oc-textlink" href="event.html">${T(UI.backEvent)}</a></p>
   </div>
 </section>`;
@@ -299,8 +313,8 @@ ${sectionsHtml(R)}
       btn.textContent = t(UI.copied);
       setTimeout(() => { btn.textContent = t(UI.copy); }, 1600);
     }));
-    root.querySelectorAll('a[href="#requirements"]').forEach(a => a.addEventListener('click', e => {
-      const target = document.getElementById('requirements'); if (!target) return;
+    root.querySelectorAll('a[href="#requirements"], a[href="#submit"]').forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     }));

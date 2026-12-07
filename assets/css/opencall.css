@@ -51,6 +51,9 @@ html[data-theme="light"] .oc{
 .oc-facts .is-deadline dd{color:var(--oc-text)}
 .oc-facts .is-deadline dd small{color:var(--oc-hot)}
 .oc-status-note{margin-top:16px;max-width:38em;font-size:12px;line-height:1.8;color:var(--oc-dim)}
+/* v93: note under the entry buttons (Discord is required to submit) */
+.oc-submit-note{margin-top:16px;max-width:40em;padding-left:12px;border-left:2px solid var(--oc-open);font-size:12.5px;line-height:1.8;color:var(--oc-muted)}
+.oc-cta-side .oc-submit-note{margin-left:auto}
 .oc-down{display:inline-block;margin-top:18px}
 .oc-hero-art{position:relative;z-index:1;min-width:0;display:flex;justify-content:center}
 
@@ -286,6 +289,7 @@ html[data-theme="light"] .event-status.oc-event-status.is-results{border-color:#
   .oc-terms>li{grid-template-columns:32px 1fr}
   .oc-cta{padding:72px 22px}
   .oc-cta-side .oc-actions,.oc-links{justify-content:flex-start}
+  .oc-cta-side .oc-submit-note{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){
   .oc-enter .oc-hero-copy>*,.oc-enter .oc-hero-art{animation:none}
