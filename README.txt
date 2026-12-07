@@ -1031,3 +1031,17 @@ PIXILNOISE PERSONAL SITE v93 XERØ//POINT SUBMISSIONS OPEN
   "特典・頒布・その他" is now "頒布・その他". Terms Ver.0.5 (draft), updated 2026-12-07.
 - OGP / meta description and noscript text updated for the open status.
 - Cache versions: settings / opencall.js ?v=94, opencall.css ?v=96.
+
+
+PIXILNOISE PERSONAL SITE v94 XERØ//POINT TERMS 1.0
+==================================================
+- Base: v93. Settings file only (+ cache version). JA / EN both updated.
+- Album structure (ABOUT, requirements, review terms, FAQ): two releases of 10 tracks each,
+  about 20 tracks for now; may change. Team slots and open-call slots are separate.
+- Review: guest judges (external composers) planned, details later; not first come, first
+  served; five criteria; all judges equal in the final review.
+- New terms group "応募楽曲・応募者情報の取り扱い" (shared with organizers and guest judges for
+  selection only); replaces the old single "応募者の情報…" line. New FAQ for review and data.
+- Entry form exists (Google Form, only inside Discord): "予定" removed from the consent items.
+- termsFinal: true, Ver.1.0（正式版）, updated 2026-12-07.
+- Cache version: settings ?v=95.

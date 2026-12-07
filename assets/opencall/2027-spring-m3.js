@@ -33,7 +33,7 @@ window.PIXILNOISE_OPENCALL = {
   submitFormUrl: '',
 
   /* false = terms shown as DRAFT. Set true after the final review (and update termsMeta). */
-  termsFinal: false,
+  termsFinal: true,
 
   shareUrl: 'https://pixilnoise.github.io/pixilnoiseweb/opencall-2027-spring-m3.html',
   share: {
@@ -108,6 +108,10 @@ window.PIXILNOISE_OPENCALL = {
     {
       ja: 'プロ・アマチュア、活動歴、国籍を問わず、さまざまなクリエイターの参加を歓迎します。',
       en: 'Professional or amateur, any background, any nationality — creators of all kinds are welcome.'
+    },
+    {
+      ja: '現時点では、10曲ずつの2作品、合計20曲程度の収録を予定しています。ただし、応募状況や審査結果、制作の進行状況に応じて、収録曲数およびリリース形式が変更となる場合があります。第1弾にはØVERCORE sound team所属メンバーの楽曲を比較的多く収録する予定です。チーム所属メンバーの収録枠と公募枠は別に設け、公募楽曲については公平な選考を行います。',
+      en: 'At this point, we plan two releases of 10 tracks each — about 20 tracks in total. The number of tracks and the release format may change depending on the entries, the review results and the progress of production. The first release is planned to feature a relatively large number of tracks by ØVERCORE sound team members. Slots for team members and slots for the open call are kept separate, and open-call tracks are selected fairly.'
     }
   ],
 
@@ -133,7 +137,9 @@ window.PIXILNOISE_OPENCALL = {
     { label: { ja: 'サンプル・声ネタ等', en: 'SAMPLES / VOICE' }, value: { ja: '商用利用および本アルバムでの頒布・販売・配信・宣伝が認められた素材のみ使用可。アニメ・ゲーム等から無断で抽出した素材は禁止です。', en: 'Only material licensed for commercial use and for distributing, selling, streaming and promoting this album. Material ripped from anime, games, etc. without permission is not allowed.' } },
     { label: { ja: '生成AI', en: 'GENERATIVE AI' }, value: { ja: '楽曲・音楽素材の生成は禁止。歌声合成ソフトや、ミックス・マスタリング等の制作補助ツールは使用できます（詳細は提出規約）。', en: 'Generating music or musical material is not allowed. Singing synthesizers and mixing / mastering assistants may be used (details in the terms).' } },
     { label: { ja: '審査用音源', en: 'AUDIO FOR REVIEW' }, value: { ja: 'WAV／44.1kHz以上／16bit以上（24bit推奨）', en: 'WAV / 44.1 kHz or higher / 16-bit or higher (24-bit recommended)' } },
-    { label: { ja: '採用曲数', en: 'SELECTIONS' }, value: { ja: '応募状況および審査結果に応じて決定', en: 'Decided by the number of entries and the review' } },
+    { label: { ja: '収録構成', en: 'ALBUM STRUCTURE' }, value: { ja: '現時点では10曲ずつの2作品、合計20曲程度を予定（応募状況・審査結果・制作の進行状況により、収録曲数およびリリース形式が変更となる場合があります）', en: 'At this point, two releases of 10 tracks each, about 20 tracks in total (the number of tracks and the release format may change depending on the entries, the review results and the progress of production)' } },
+    { label: { ja: '採用曲数', en: 'SELECTIONS' }, value: { ja: 'チーム所属メンバーの収録枠とは別に公募枠を設け、応募状況および審査結果に応じて決定', en: 'Open-call slots are separate from the team members’ slots; the number is decided by the entries and the review' } },
+    { label: { ja: '審査', en: 'REVIEW' }, value: { ja: '運営による審査に加え、外部コンポーザーをゲスト審査員として迎えた審査を実施予定（詳細は後日発表）。先着順ではなく、総合的に判断します', en: 'In addition to the organizers, external composers are planned to join as guest judges (details to be announced). Not first come, first served — tracks are judged as a whole' } },
     { label: { ja: '費用・報酬', en: 'COSTS & REWARD' }, value: { ja: '制作・CD製造・宣伝・頒布・配信等の費用は原則運営側が負担（参加者の費用負担なし）。アルバムの収益は運営側に帰属し、金銭報酬・収益分配はなし（採用者限定価格1,000円でCDを購入可・任意）', en: 'The organizers generally cover production, CD manufacturing, promotion, distribution and release costs (no cost to participants). Album revenue is retained by the organizers; no payment or revenue share (selected artists may buy the CD for ¥1,000, optional)' } },
     { label: { ja: '応募方法', en: 'HOW TO ENTER' }, value: { ja: '公式Discordサーバーに参加し、サーバー内で公開している応募フォームから提出', en: 'Join the official Discord server and submit through the entry form available within the server' } },
     { label: { ja: 'Discordサーバー', en: 'DISCORD SERVER' }, value: { ja: '参加必須。審査結果の通知まで参加が必要です（採用者は企画終了および必要な手続きの完了まで）', en: 'Required. Stay in the server until the results are announced (selected artists: until the project and all necessary procedures are complete)' } }
@@ -203,7 +209,6 @@ window.PIXILNOISE_OPENCALL = {
   },
   consent: {
     title: { ja: '応募フォームの必須同意項目', en: 'REQUIRED CONSENT IN THE ENTRY FORM' },
-    planned: true,
     items: [
       { ja: '応募楽曲は自身が制作したオリジナル作品である。', en: 'The track is an original work made by me.' },
       { ja: '使用素材について必要な利用許諾を得ている。', en: 'I hold the necessary licences for all material used.' },
@@ -250,7 +255,7 @@ window.PIXILNOISE_OPENCALL = {
 
   /* TERMS. keyTerms are always visible; groups open as accordions. */
   termsMeta: {
-    version: { ja: 'Ver.0.5（草案）', en: 'Ver. 0.5 (draft)' },
+    version: { ja: 'Ver.1.0（正式版）', en: 'Ver. 1.0 (final)' },
     updated: '2026-12-07'
   },
   keyTerms: [
@@ -354,9 +359,28 @@ window.PIXILNOISE_OPENCALL = {
     {
       title: { ja: '審査・選考', en: 'REVIEW' },
       items: [
-        { ja: '楽曲の完成度、独創性、音楽ゲームとの親和性、アルバム全体との相性などを総合的に判断する。', en: 'Tracks are judged as a whole on finish, originality, fit with rhythm games and fit with the album.' },
-        { ja: '採用曲数およびアルバム収録曲数は、応募状況および審査結果に応じて決定する。', en: 'The number of selected tracks and of tracks on the album is decided by the entries and the review.' },
+        { ja: '本企画では、運営による審査に加え、外部コンポーザーをゲスト審査員として迎えた審査を実施する予定である。ゲスト審査員の詳細については、後日改めて発表する。', en: 'In addition to review by the organizers, this project plans to hold a review with external composers as guest judges. Details of the guest judges will be announced at a later date.' },
+        {
+          ja: '選考は先着順ではなく、以下の要素を総合的に判断する。', en: 'Selection is not first come, first served. Tracks are judged as a whole on the following:',
+          list: [
+            { ja: '楽曲の完成度', en: 'Overall quality and finish' },
+            { ja: '独創性・個性', en: 'Originality and character' },
+            { ja: '世界観・ストーリー性', en: 'World and storytelling' },
+            { ja: '音楽ゲーム楽曲としての魅力', en: 'Appeal as a rhythm-game track' },
+            { ja: 'アルバム全体との親和性', en: 'Fit with the album as a whole' }
+          ]
+        },
+        { ja: '最終審査では、主催者を含むすべての審査員が平等な立場で評価を行う。', en: 'In the final review, all judges, including the host, evaluate on an equal footing.' },
+        { ja: '現時点では、10曲ずつの2作品、合計20曲程度の収録を予定している。ただし、応募状況や審査結果、制作の進行状況に応じて、収録曲数およびリリース形式が変更となる場合がある。', en: 'At this point, two releases of 10 tracks each (about 20 tracks in total) are planned. The number of tracks and the release format may change depending on the entries, the review results and the progress of production.' },
+        { ja: '第1弾にはØVERCORE sound team所属メンバーの楽曲を比較的多く収録する予定である。チーム所属メンバーの収録枠と公募枠は別に設け、公募楽曲については公平な選考を行う。公募枠の採用曲数は、応募状況および審査結果に応じて決定する。', en: 'The first release is planned to feature a relatively large number of tracks by ØVERCORE sound team members. Slots for team members and slots for the open call are kept separate, and open-call tracks are selected fairly. The number of open-call selections is decided by the entries and the review.' },
         { ja: '採否は応募者に個別に通知し、原則として個別の審査講評は行わない。', en: 'Each entrant is told the result individually; as a rule, no individual feedback is given.' }
+      ]
+    },
+    {
+      title: { ja: '応募楽曲・応募者情報の取り扱い', en: 'HANDLING OF ENTRIES & ENTRANT INFORMATION' },
+      items: [
+        { ja: '応募楽曲および審査に必要な情報は、本企画の選考を目的として、運営メンバーおよびゲスト審査員に共有する場合がある。', en: 'Entered tracks and the information needed for the review may be shared with the organizing members and the guest judges for the purpose of selection in this project.' },
+        { ja: '未公開音源および応募者情報は適切に管理し、審査・企画運営以外の目的では使用しない。', en: 'Unreleased audio and entrant information are managed appropriately and are not used for any purpose other than the review and running this project.' }
       ]
     },
     {
@@ -413,8 +437,7 @@ window.PIXILNOISE_OPENCALL = {
     {
       title: { ja: '頒布・その他', en: 'RELEASE & OTHER' },
       items: [
-        { ja: 'M3への出展が実現しなかった場合も、オンラインでのリリースを予定する。その場合、リリース日および個人公開解禁日を改めて案内する。', en: 'If we cannot exhibit at M3, an online release is still planned; the release date and the date artists may publish their tracks will be announced again.' },
-        { ja: '応募者の情報は、公募の運営およびアルバム制作に必要な範囲で取り扱う。', en: 'Entrant information is handled only as far as needed to run the open call and produce the album.' }
+        { ja: 'M3への出展が実現しなかった場合も、オンラインでのリリースを予定する。その場合、リリース日および個人公開解禁日を改めて案内する。', en: 'If we cannot exhibit at M3, an online release is still planned; the release date and the date artists may publish their tracks will be announced again.' }
       ]
     }
   ],
@@ -425,7 +448,7 @@ window.PIXILNOISE_OPENCALL = {
       title: { ja: '応募について', en: 'ENTERING' },
       items: [
         { q: { ja: '誰でも応募できますか？（初心者・海外から）', en: 'Can anyone enter? (beginners, from abroad)' },
-          a: { ja: 'プロ・アマ・国籍を問わず応募できます。ただし、採用にあたっては一定のクオリティを運営側で判断します。応募には公式Discordサーバーへの参加が必要です。', en: 'Yes — pro or amateur, any nationality. Selection, however, is based on a level of quality judged by the organizers. Joining the official Discord server is required to enter.' } },
+          a: { ja: 'プロ・アマ・国籍を問わず応募できます。ただし、採用にあたっては一定のクオリティを審査で判断します。応募には公式Discordサーバーへの参加が必要です。', en: 'Yes — pro or amateur, any nationality. Selection, however, is based on a level of quality judged in the review. Joining the official Discord server is required to enter.' } },
         { q: { ja: '未成年でも応募できますか？', en: 'Can minors enter?' },
           a: { ja: 'はい。ただし、募集要項と提出規約のすべてを確認したうえで、親権者などの法定代理人の同意を得てからご応募ください。特に、楽曲の利用許諾、アルバムの制作・販売・配信、制作費用と収益の取り扱い、報酬・収益分配がないこと、採用後の公開条件について確認をお願いします。必要に応じて、運営から同意の確認をお願いする場合があります。', en: 'Yes, but please review all the requirements and terms and get the consent of a parent or legal guardian before entering — especially regarding the licence for your track, the album’s production, sales and distribution, costs and revenue, the absence of payment or revenue share, and the conditions for publishing after selection. The organizers may ask to confirm this consent when necessary.' } },
         { q: { ja: 'ジャンルやBPM、ボーカル入りに制限はありますか？', en: 'Any limits on genre, BPM or vocals?' },
@@ -436,8 +459,12 @@ window.PIXILNOISE_OPENCALL = {
           a: { ja: '選考結果の通知までは、フル尺の一般公開・販売・配信、他の公募への二重応募はできません。制作途中の音源（WIP）の部分的な公開は可能です。', en: 'Until the result is sent, no public full-length release, sale, distribution or entry elsewhere. Partial WIP previews are fine.' } },
         { q: { ja: '複数曲や合作曲で応募できますか？', en: 'Can I enter several tracks, or a collaboration?' },
           a: { ja: '応募は1人1曲までです。合作曲は別名義として扱い、すべての制作者および必要な権利者の同意が必要です。', en: 'One track per person. A collaboration counts as a separate artist name and needs the agreement of all creators and rights holders.' } },
-        { q: { ja: '何曲採用されますか？審査基準は？', en: 'How many tracks are selected, and how?' },
-          a: { ja: '採用曲数は応募状況と審査結果に応じて決定します。完成度、独創性、音楽ゲームとの親和性、アルバム全体との相性などを総合的に判断します。採否は個別に通知し、原則として審査講評は行いません。', en: 'It depends on the entries and the review. We judge finish, originality, fit with rhythm games and fit with the album as a whole. Results are sent individually; as a rule there is no feedback.' } },
+        { q: { ja: '何曲収録・採用されますか？', en: 'How many tracks will be included and selected?' },
+          a: { ja: '現時点では、10曲ずつの2作品、合計20曲程度の収録を予定しています。第1弾にはØVERCORE sound team所属メンバーの楽曲を比較的多く収録する予定ですが、チーム所属メンバーの収録枠と公募枠は別に設け、公募楽曲は公平に選考します。公募枠の採用曲数は、応募状況と審査結果に応じて決定します。応募状況や審査結果、制作の進行状況に応じて、収録曲数およびリリース形式が変更となる場合があります。', en: 'At this point, we plan two releases of 10 tracks each, about 20 tracks in total. The first release is planned to feature a relatively large number of tracks by ØVERCORE sound team members, but team slots and open-call slots are separate, and open-call tracks are selected fairly. The number of open-call selections depends on the entries and the review. The number of tracks and the release format may change depending on the entries, the review results and the progress of production.' } },
+        { q: { ja: '審査は誰が、どのように行いますか？', en: 'Who reviews the tracks, and how?' },
+          a: { ja: '運営による審査に加え、外部コンポーザーをゲスト審査員として迎えた審査を実施する予定です（ゲスト審査員の詳細は後日改めて発表します）。選考は先着順ではなく、楽曲の完成度、独創性・個性、世界観・ストーリー性、音楽ゲーム楽曲としての魅力、アルバム全体との親和性を総合的に判断します。最終審査では、主催者を含むすべての審査員が平等な立場で評価を行います。採否は個別に通知し、原則として審査講評は行いません。', en: 'In addition to the organizers, external composers are planned to join as guest judges (details will be announced later). Selection is not first come, first served: we judge overall quality and finish, originality and character, world and storytelling, appeal as a rhythm-game track, and fit with the album as a whole. In the final review, all judges, including the host, evaluate on an equal footing. Results are sent individually; as a rule there is no feedback.' } },
+        { q: { ja: '応募した楽曲や情報は誰に共有されますか？', en: 'Who will my track and information be shared with?' },
+          a: { ja: '応募楽曲および審査に必要な情報は、選考のために運営メンバーおよびゲスト審査員に共有する場合があります。未公開音源および応募者情報は適切に管理し、審査・企画運営以外の目的では使用しません。', en: 'Your track and the information needed for the review may be shared with the organizing members and the guest judges for selection. Unreleased audio and entrant information are managed appropriately and are not used for anything other than the review and running this project.' } },
         { q: { ja: '楽曲の提出先はどこですか？', en: 'Where do I submit my track?' },
           a: { ja: '公式Discordサーバー内で公開している応募フォームから提出していただきます。応募フォームはサーバー内でのみ公開しており、このWebサイトには掲載していません。まずはDiscordサーバーにご参加ください。', en: 'Through the entry form available within the official Discord server. The form is published only inside the server, not on this website — please join the Discord server first.' } },
         { q: { ja: 'Discordに参加しないと応募できませんか？', en: 'Do I have to join Discord to enter?' },
